@@ -1,0 +1,3428 @@
+[
+  {
+    "version": 1,
+    "id": "circuit",
+    "name": "内外がつながる環状路",
+    "instruction": "長い中央仕切りの両端が内周。短い仕切りの切れ目から外周へ渡れる",
+    "width": 53,
+    "depth": 47,
+    "surroundingHeight": -0.98,
+    "walls": [
+      {
+        "id": "wall-1",
+        "x": 0,
+        "z": 0,
+        "width": 4.4,
+        "depth": 14.8,
+        "height": 2.7,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-2",
+        "x": 0,
+        "z": 15.3,
+        "width": 8.8,
+        "depth": 1.25,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-3",
+        "x": 13,
+        "z": -0.45,
+        "width": 1.08,
+        "depth": 5.7,
+        "height": 3.05,
+        "material": "reflective"
+      },
+      {
+        "id": "wall-4",
+        "x": -13,
+        "z": 0.3,
+        "width": 1.18,
+        "depth": 5.2,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-5",
+        "x": 13,
+        "z": -14.8,
+        "width": 1.1,
+        "depth": 6,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-6",
+        "x": -13,
+        "z": -14.8,
+        "width": 1.1,
+        "depth": 5.9,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-7",
+        "x": 13,
+        "z": 14.5,
+        "width": 1.15,
+        "depth": 5.6,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-8",
+        "x": -13,
+        "z": 14.8,
+        "width": 1.15,
+        "depth": 5.55,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-9",
+        "x": -23.4,
+        "z": -2.8,
+        "width": 0.7,
+        "depth": 8.2,
+        "height": 3.05,
+        "material": "reflective"
+      },
+      {
+        "id": "wall-10",
+        "x": 21,
+        "z": -0.35,
+        "width": 3.1,
+        "depth": 1.1,
+        "height": 2.35,
+        "material": "breakable"
+      }
+    ],
+    "navigation": {
+      "points": {
+        "entry": { "x": 0, "z": 20.2 },
+        "startWest": { "x": -8, "z": 19.1 },
+        "startEast": { "x": 8, "z": 19.1 },
+        "southWest": { "x": -8.6, "z": 10.4 },
+        "southEast": { "x": 8.9, "z": 10.4 },
+        "southCap": { "x": 0, "z": 10.45 },
+        "northWest": { "x": -8.6, "z": -11.6 },
+        "northEast": { "x": 8.9, "z": -11.6 },
+        "northCap": { "x": 0, "z": -11.6 },
+        "westInner": { "x": -8.6, "z": 0 },
+        "eastInner": { "x": 8.9, "z": 0 },
+        "westSouthGate": { "x": -11.2, "z": 5.65 },
+        "eastSouthGate": { "x": 11.2, "z": 5.65 },
+        "westNorthGate": { "x": -11.2, "z": -6.3 },
+        "eastNorthGate": { "x": 11.2, "z": -6.3 },
+        "westOuterSouth": { "x": -16.65, "z": 5.65 },
+        "eastOuterSouth": { "x": 17, "z": 5.65 },
+        "westOuterNorth": { "x": -16.65, "z": -6.3 },
+        "eastOuterNorth": { "x": 17, "z": -6.3 },
+        "westOuterCap": { "x": -18, "z": -21 },
+        "eastOuterCap": { "x": 18, "z": -21 },
+        "outerBridge": { "x": 0, "z": -21 },
+        "patrol2Stop0": { "x": 4.15, "z": -1.7 },
+        "patrol2Stop1": { "x": 4.25, "z": 3.05 },
+        "patrol2Stop2": { "x": 4.35, "z": 8.55 },
+        "patrol3Stop0": { "x": 22.4, "z": -7.45 },
+        "patrol3Stop1": { "x": 22.6, "z": -4.65 },
+        "patrol3Stop2": { "x": 23.7, "z": -3.15 },
+        "patrol4Stop0": { "x": -4.25, "z": -5.4 },
+        "patrol4Stop1": { "x": -4.35, "z": -1.6 },
+        "patrol4Stop2": { "x": -4.35, "z": 2.5 },
+        "patrol5Stop0": { "x": -20.35, "z": -6.7 },
+        "patrol5Stop1": { "x": -18.6, "z": -1.15 },
+        "patrol5Stop2": { "x": -18, "z": 5.65 },
+        "patrol6Stop0": { "x": 23.2, "z": -17.9 },
+        "patrol6Stop1": { "x": 22.7, "z": -20.7 },
+        "patrol6Stop2": { "x": 19.55, "z": -20.8 },
+        "patrol7Stop0": { "x": -22.7, "z": -14.4 },
+        "patrol7Stop1": { "x": -20.4, "z": -14.1 },
+        "patrol7Stop2": { "x": -18.15, "z": -13.1 },
+        "patrol8Stop0": { "x": 0.2, "z": -17.45 },
+        "patrol8Stop1": { "x": -1.1, "z": -18.3 },
+        "patrol8Stop2": { "x": 1.65, "z": -18.5 }
+      },
+      "links": [
+        {
+          "from": "entry",
+          "to": "startWest"
+        },
+        {
+          "from": "startWest",
+          "to": "southWest"
+        },
+        {
+          "from": "southWest",
+          "to": "southCap"
+        },
+        {
+          "from": "southCap",
+          "to": "southEast"
+        },
+        {
+          "from": "southEast",
+          "to": "startEast"
+        },
+        {
+          "from": "startEast",
+          "to": "entry"
+        },
+        {
+          "from": "southWest",
+          "to": "westInner"
+        },
+        {
+          "from": "westInner",
+          "to": "northWest"
+        },
+        {
+          "from": "northWest",
+          "to": "northCap"
+        },
+        {
+          "from": "northCap",
+          "to": "northEast"
+        },
+        {
+          "from": "northEast",
+          "to": "eastInner"
+        },
+        {
+          "from": "eastInner",
+          "to": "southEast"
+        },
+        {
+          "from": "southWest",
+          "to": "westSouthGate"
+        },
+        {
+          "from": "westSouthGate",
+          "to": "westOuterSouth"
+        },
+        {
+          "from": "westOuterSouth",
+          "to": "westOuterNorth"
+        },
+        {
+          "from": "westOuterNorth",
+          "to": "westOuterCap"
+        },
+        {
+          "from": "westOuterCap",
+          "to": "outerBridge"
+        },
+        {
+          "from": "outerBridge",
+          "to": "eastOuterCap"
+        },
+        {
+          "from": "eastOuterCap",
+          "to": "eastOuterNorth"
+        },
+        {
+          "from": "northWest",
+          "to": "westNorthGate"
+        },
+        {
+          "from": "westNorthGate",
+          "to": "westOuterNorth"
+        },
+        {
+          "from": "northEast",
+          "to": "eastNorthGate"
+        },
+        {
+          "from": "eastNorthGate",
+          "to": "eastOuterNorth"
+        },
+        {
+          "from": "southEast",
+          "to": "eastSouthGate"
+        },
+        {
+          "from": "eastSouthGate",
+          "to": "eastOuterSouth"
+        },
+        {
+          "from": "eastOuterSouth",
+          "to": "eastOuterNorth"
+        },
+        {
+          "from": "patrol2Stop0",
+          "to": "patrol2Stop1"
+        },
+        {
+          "from": "patrol2Stop1",
+          "to": "patrol2Stop2"
+        },
+        {
+          "from": "patrol3Stop0",
+          "to": "patrol3Stop1"
+        },
+        {
+          "from": "patrol3Stop1",
+          "to": "patrol3Stop2"
+        },
+        {
+          "from": "patrol4Stop0",
+          "to": "patrol4Stop1"
+        },
+        {
+          "from": "patrol4Stop1",
+          "to": "patrol4Stop2"
+        },
+        {
+          "from": "patrol5Stop0",
+          "to": "patrol5Stop1"
+        },
+        {
+          "from": "patrol5Stop1",
+          "to": "patrol5Stop2"
+        },
+        {
+          "from": "patrol6Stop0",
+          "to": "patrol6Stop1"
+        },
+        {
+          "from": "patrol6Stop1",
+          "to": "patrol6Stop2"
+        },
+        {
+          "from": "patrol7Stop0",
+          "to": "patrol7Stop1"
+        },
+        {
+          "from": "patrol7Stop1",
+          "to": "patrol7Stop2"
+        },
+        {
+          "from": "patrol8Stop0",
+          "to": "patrol8Stop1"
+        },
+        {
+          "from": "patrol8Stop1",
+          "to": "patrol8Stop2"
+        }
+      ]
+    },
+    "markings": {
+      "west": {
+        "color": "#628c83",
+        "points": [
+          [-11.2, 5.65],
+          [-16.65, 5.65]
+        ]
+      },
+      "east": {
+        "color": "#628c83",
+        "points": [
+          [11.2, -6.3],
+          [17, -6.3]
+        ]
+      }
+    },
+    "player": { "x": 0, "z": 20.2, "heading": 3.141592653589793 },
+    "rosters": [
+      {
+        "id": "roster-1",
+        "name": "連絡口への敷設",
+        "enemies": [
+          {
+            "id": "tank-1",
+            "type": "sentry",
+            "relocate": true
+          },
+          {
+            "id": "tank-2",
+            "type": "sentry",
+            "relocate": true
+          },
+          {
+            "id": "tank-3",
+            "type": "rush",
+            "stopTime": 1.79
+          },
+          {
+            "id": "tank-4",
+            "type": "marksman",
+            "stopTime": 1.9100000000000001
+          },
+          {
+            "id": "tank-5",
+            "type": "layer",
+            "stopTime": 2.0300000000000002
+          },
+          {
+            "id": "tank-6",
+            "type": "ricochet",
+            "stopTime": 2.15
+          },
+          {
+            "id": "tank-7",
+            "type": "layer",
+            "stopTime": 2.27
+          },
+          {
+            "id": "tank-8",
+            "type": "marksman",
+            "stopTime": 2.39
+          },
+          {
+            "id": "tank-9",
+            "type": "marksman",
+            "stopTime": 2.51
+          }
+        ]
+      },
+      {
+        "id": "roster-2",
+        "name": "内周を追う突撃",
+        "enemies": [
+          {
+            "id": "tank-1",
+            "type": "sentry",
+            "relocate": true
+          },
+          {
+            "id": "tank-2",
+            "type": "sentry",
+            "relocate": true
+          },
+          {
+            "id": "tank-3",
+            "type": "rush",
+            "stopTime": 1.79
+          },
+          {
+            "id": "tank-4",
+            "type": "marksman",
+            "stopTime": 1.9100000000000001
+          },
+          {
+            "id": "tank-5",
+            "type": "rush",
+            "stopTime": 2.0300000000000002
+          },
+          {
+            "id": "tank-6",
+            "type": "ricochet",
+            "stopTime": 2.15
+          },
+          {
+            "id": "tank-7",
+            "type": "layer",
+            "stopTime": 2.27
+          },
+          {
+            "id": "tank-8",
+            "type": "marksman",
+            "stopTime": 2.39
+          },
+          {
+            "id": "tank-9",
+            "type": "ricochet",
+            "stopTime": 2.51
+          }
+        ]
+      }
+    ],
+    "deployments": [
+      {
+        "id": "deployment-1",
+        "name": "標準配置",
+        "enemies": [
+          {
+            "enemy": "tank-1",
+            "spawn": { "x": -6.2, "z": -16.55, "heading": 0.16363679951688934 }
+          },
+          {
+            "enemy": "tank-2",
+            "spawn": { "x": 6.9, "z": -16.55, "heading": -0.18172769228001986 }
+          },
+          {
+            "enemy": "tank-3",
+            "spawn": { "x": 4.15, "z": -3.85, "heading": 0 },
+            "route": {
+              "stops": [
+                "patrol2Stop0",
+                "patrol2Stop1",
+                "patrol2Stop2"
+              ],
+              "start": "patrol2Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "southEast",
+                  "eastSouthGate",
+                  "eastInner",
+                  "southCap",
+                  "patrol2Stop0",
+                  "patrol2Stop1",
+                  "patrol2Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-4",
+            "spawn": { "x": 22.4, "z": -9.9, "heading": 0 },
+            "route": {
+              "stops": [
+                "patrol3Stop0",
+                "patrol3Stop1",
+                "patrol3Stop2"
+              ],
+              "start": "patrol3Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "eastNorthGate",
+                  "eastSouthGate",
+                  "eastOuterSouth",
+                  "patrol3Stop0",
+                  "patrol3Stop1",
+                  "patrol3Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-5",
+            "spawn": { "x": -4.25, "z": -7.6, "heading": 0 },
+            "route": {
+              "stops": [
+                "patrol4Stop0",
+                "patrol4Stop1",
+                "patrol4Stop2"
+              ],
+              "start": "patrol4Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westInner",
+                  "westNorthGate",
+                  "westSouthGate",
+                  "patrol4Stop0",
+                  "patrol4Stop1",
+                  "patrol4Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-6",
+            "spawn": { "x": -20.8, "z": -9.9, "heading": 0.13970887428916343 },
+            "route": {
+              "stops": [
+                "patrol5Stop0",
+                "patrol5Stop1",
+                "patrol5Stop2"
+              ],
+              "start": "patrol5Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westNorthGate",
+                  "westSouthGate",
+                  "westOuterSouth",
+                  "patrol5Stop0",
+                  "patrol5Stop1",
+                  "patrol5Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-7",
+            "spawn": { "x": 22.15, "z": -15.8, "heading": 2.6779450445889865 },
+            "route": {
+              "stops": [
+                "patrol6Stop0",
+                "patrol6Stop1",
+                "patrol6Stop2"
+              ],
+              "start": "patrol6Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "eastOuterNorth",
+                  "eastNorthGate",
+                  "eastOuterCap",
+                  "patrol6Stop0",
+                  "patrol6Stop1",
+                  "patrol6Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-8",
+            "spawn": { "x": -23, "z": -16.35, "heading": 0.15264932839526543 },
+            "route": {
+              "stops": [
+                "patrol7Stop0",
+                "patrol7Stop1",
+                "patrol7Stop2"
+              ],
+              "start": "patrol7Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westOuterNorth",
+                  "westNorthGate",
+                  "westOuterCap",
+                  "patrol7Stop0",
+                  "patrol7Stop1",
+                  "patrol7Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-9",
+            "spawn": { "x": 0.6, "z": -15.85, "heading": -2.896613990462929 },
+            "route": {
+              "stops": [
+                "patrol8Stop0",
+                "patrol8Stop1",
+                "patrol8Stop2"
+              ],
+              "start": "patrol8Stop0",
+              "tactics": {
+                "group": "north",
+                "openings": [
+                  "northCap",
+                  "eastNorthGate",
+                  "westNorthGate",
+                  "patrol8Stop0",
+                  "patrol8Stop1",
+                  "patrol8Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "deployment-2",
+        "name": "側道から前進",
+        "enemies": [
+          {
+            "enemy": "tank-1",
+            "spawn": { "x": -6.2, "z": -16.55, "heading": 0.16363679951688934 }
+          },
+          {
+            "enemy": "tank-2",
+            "spawn": { "x": 6.9, "z": -16.55, "heading": -0.18172769228001986 }
+          },
+          {
+            "enemy": "tank-3",
+            "spawn": { "x": 4.15, "z": -3.85, "heading": 0 },
+            "route": {
+              "stops": [
+                "patrol2Stop0",
+                "patrol2Stop1",
+                "patrol2Stop2"
+              ],
+              "start": "patrol2Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "southEast",
+                  "eastSouthGate",
+                  "eastInner",
+                  "southCap",
+                  "patrol2Stop0",
+                  "patrol2Stop1",
+                  "patrol2Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-4",
+            "spawn": { "x": 22.4, "z": -9.0425, "heading": 0 },
+            "route": {
+              "stops": [
+                "patrol3Stop0",
+                "patrol3Stop1",
+                "patrol3Stop2"
+              ],
+              "start": "patrol3Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "eastNorthGate",
+                  "eastSouthGate",
+                  "eastOuterSouth",
+                  "patrol3Stop0",
+                  "patrol3Stop1",
+                  "patrol3Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-5",
+            "spawn": { "x": -4.25, "z": -6.39, "heading": 0 },
+            "route": {
+              "stops": [
+                "patrol4Stop0",
+                "patrol4Stop1",
+                "patrol4Stop2"
+              ],
+              "start": "patrol4Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westInner",
+                  "westNorthGate",
+                  "westSouthGate",
+                  "patrol4Stop0",
+                  "patrol4Stop1",
+                  "patrol4Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-6",
+            "spawn": { "x": -20.642500000000002, "z": -8.780000000000001, "heading": 0.13970887428916343 },
+            "route": {
+              "stops": [
+                "patrol5Stop0",
+                "patrol5Stop1",
+                "patrol5Stop2"
+              ],
+              "start": "patrol5Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westNorthGate",
+                  "westSouthGate",
+                  "westOuterSouth",
+                  "patrol5Stop0",
+                  "patrol5Stop1",
+                  "patrol5Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-7",
+            "spawn": { "x": 22.7275, "z": -16.955, "heading": 2.6779450445889865 },
+            "route": {
+              "stops": [
+                "patrol6Stop0",
+                "patrol6Stop1",
+                "patrol6Stop2"
+              ],
+              "start": "patrol6Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "eastOuterNorth",
+                  "eastNorthGate",
+                  "eastOuterCap",
+                  "patrol6Stop0",
+                  "patrol6Stop1",
+                  "patrol6Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-8",
+            "spawn": { "x": -22.895, "z": -15.6675, "heading": 0.15264932839526543 },
+            "route": {
+              "stops": [
+                "patrol7Stop0",
+                "patrol7Stop1",
+                "patrol7Stop2"
+              ],
+              "start": "patrol7Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westOuterNorth",
+                  "westNorthGate",
+                  "westOuterCap",
+                  "patrol7Stop0",
+                  "patrol7Stop1",
+                  "patrol7Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-9",
+            "spawn": { "x": 0.38, "z": -16.73, "heading": -2.896613990462929 },
+            "route": {
+              "stops": [
+                "patrol8Stop0",
+                "patrol8Stop1",
+                "patrol8Stop2"
+              ],
+              "start": "patrol8Stop0",
+              "tactics": {
+                "group": "north",
+                "openings": [
+                  "northCap",
+                  "eastNorthGate",
+                  "westNorthGate",
+                  "patrol8Stop0",
+                  "patrol8Stop1",
+                  "patrol8Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "fixed": {
+      "roster": "roster-1",
+      "deployment": "deployment-1"
+    },
+    "candidates": [
+      {
+        "roster": "roster-1",
+        "deployment": "deployment-1"
+      },
+      {
+        "roster": "roster-2",
+        "deployment": "deployment-1"
+      },
+      {
+        "roster": "roster-2",
+        "deployment": "deployment-2"
+      },
+      {
+        "roster": "roster-1",
+        "deployment": "deployment-2"
+      }
+    ],
+    "counterfire": true,
+    "validation": {
+      "destinations": [
+        "startWest",
+        "startEast",
+        "southCap",
+        "northCap",
+        "westInner",
+        "eastInner",
+        "westSouthGate",
+        "eastSouthGate",
+        "westNorthGate",
+        "eastNorthGate",
+        "westOuterSouth",
+        "eastOuterSouth",
+        "westOuterNorth",
+        "eastOuterNorth",
+        "westOuterCap",
+        "eastOuterCap",
+        "outerBridge"
+      ]
+    }
+  },
+  {
+    "version": 1,
+    "id": "circuit-alt-1",
+    "name": "内外がつながる環状路",
+    "instruction": "長い中央仕切りの両端が内周。短い仕切りの切れ目から外周へ渡れる",
+    "width": 56,
+    "depth": 49,
+    "surroundingHeight": -0.98,
+    "walls": [
+      {
+        "id": "wall-1",
+        "x": 0,
+        "z": 0,
+        "width": 4.4,
+        "depth": 14.8,
+        "height": 2.7,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-2",
+        "x": 0,
+        "z": 15.3,
+        "width": 8.8,
+        "depth": 1.25,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-3",
+        "x": -13,
+        "z": -0.45,
+        "width": 1.08,
+        "depth": 5.7,
+        "height": 3.05,
+        "material": "reflective"
+      },
+      {
+        "id": "wall-4",
+        "x": 13,
+        "z": 0.3,
+        "width": 1.18,
+        "depth": 5.2,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-5",
+        "x": -13,
+        "z": -14.8,
+        "width": 1.1,
+        "depth": 6,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-6",
+        "x": 13,
+        "z": -14.8,
+        "width": 1.1,
+        "depth": 5.9,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-7",
+        "x": -13,
+        "z": 14.5,
+        "width": 1.15,
+        "depth": 5.6,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-8",
+        "x": 13,
+        "z": 14.8,
+        "width": 1.15,
+        "depth": 5.55,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-9",
+        "x": 23.4,
+        "z": -2.8,
+        "width": 0.7,
+        "depth": 8.2,
+        "height": 3.05,
+        "material": "reflective"
+      },
+      {
+        "id": "wall-10",
+        "x": -21,
+        "z": -0.35,
+        "width": 3.1,
+        "depth": 1.1,
+        "height": 2.35,
+        "material": "breakable"
+      }
+    ],
+    "navigation": {
+      "points": {
+        "entry": { "x": 0, "z": 20.2 },
+        "startWest": { "x": 8, "z": 19.1 },
+        "startEast": { "x": -8, "z": 19.1 },
+        "southWest": { "x": 8.6, "z": 10.4 },
+        "southEast": { "x": -8.9, "z": 10.4 },
+        "southCap": { "x": 0, "z": 10.45 },
+        "northWest": { "x": 8.6, "z": -11.6 },
+        "northEast": { "x": -8.9, "z": -11.6 },
+        "northCap": { "x": 0, "z": -11.6 },
+        "westInner": { "x": 8.6, "z": 0 },
+        "eastInner": { "x": -8.9, "z": 0 },
+        "westSouthGate": { "x": 11.2, "z": 6.9 },
+        "eastSouthGate": { "x": -11.2, "z": 6.9 },
+        "westNorthGate": { "x": 11.2, "z": -7.45 },
+        "eastNorthGate": { "x": -11.2, "z": -7.45 },
+        "westOuterSouth": { "x": 16.65, "z": 6.9 },
+        "eastOuterSouth": { "x": -17, "z": 6.9 },
+        "westOuterNorth": { "x": 16.65, "z": -7.45 },
+        "eastOuterNorth": { "x": -17, "z": -7.45 },
+        "westOuterCap": { "x": 18, "z": -21 },
+        "eastOuterCap": { "x": -18, "z": -21 },
+        "outerBridge": { "x": 0, "z": -21 },
+        "patrol2Stop0": { "x": -4.15, "z": -1.7 },
+        "patrol2Stop1": { "x": -4.25, "z": 3.05 },
+        "patrol2Stop2": { "x": -4.35, "z": 8.55 },
+        "patrol3Stop0": { "x": -22.4, "z": -7.45 },
+        "patrol3Stop1": { "x": -22.6, "z": -4.65 },
+        "patrol3Stop2": { "x": -23.7, "z": -3.15 },
+        "patrol4Stop0": { "x": 4.25, "z": -5.4 },
+        "patrol4Stop1": { "x": 4.35, "z": -1.6 },
+        "patrol4Stop2": { "x": 4.35, "z": 2.5 },
+        "patrol5Stop0": { "x": 20.35, "z": -6.7 },
+        "patrol5Stop1": { "x": 18.6, "z": -1.15 },
+        "patrol5Stop2": { "x": 18, "z": 5.65 },
+        "patrol6Stop0": { "x": -23.2, "z": -17.9 },
+        "patrol6Stop1": { "x": -22.7, "z": -20.7 },
+        "patrol6Stop2": { "x": -19.55, "z": -20.8 },
+        "patrol7Stop0": { "x": 22.7, "z": -14.4 },
+        "patrol7Stop1": { "x": 20.4, "z": -14.1 },
+        "patrol7Stop2": { "x": 18.15, "z": -13.1 },
+        "patrol8Stop0": { "x": -0.2, "z": -17.45 },
+        "patrol8Stop1": { "x": 1.1, "z": -18.3 },
+        "patrol8Stop2": { "x": -1.65, "z": -18.5 }
+      },
+      "links": [
+        {
+          "from": "entry",
+          "to": "startWest"
+        },
+        {
+          "from": "startWest",
+          "to": "southWest"
+        },
+        {
+          "from": "southWest",
+          "to": "southCap"
+        },
+        {
+          "from": "southCap",
+          "to": "southEast"
+        },
+        {
+          "from": "southEast",
+          "to": "startEast"
+        },
+        {
+          "from": "startEast",
+          "to": "entry"
+        },
+        {
+          "from": "southWest",
+          "to": "westInner"
+        },
+        {
+          "from": "westInner",
+          "to": "northWest"
+        },
+        {
+          "from": "northWest",
+          "to": "northCap"
+        },
+        {
+          "from": "northCap",
+          "to": "northEast"
+        },
+        {
+          "from": "northEast",
+          "to": "eastInner"
+        },
+        {
+          "from": "eastInner",
+          "to": "southEast"
+        },
+        {
+          "from": "southWest",
+          "to": "westSouthGate"
+        },
+        {
+          "from": "westSouthGate",
+          "to": "westOuterSouth"
+        },
+        {
+          "from": "westOuterSouth",
+          "to": "westOuterNorth"
+        },
+        {
+          "from": "westOuterNorth",
+          "to": "westOuterCap"
+        },
+        {
+          "from": "westOuterCap",
+          "to": "outerBridge"
+        },
+        {
+          "from": "outerBridge",
+          "to": "eastOuterCap"
+        },
+        {
+          "from": "eastOuterCap",
+          "to": "eastOuterNorth"
+        },
+        {
+          "from": "northWest",
+          "to": "westNorthGate"
+        },
+        {
+          "from": "westNorthGate",
+          "to": "westOuterNorth"
+        },
+        {
+          "from": "northEast",
+          "to": "eastNorthGate"
+        },
+        {
+          "from": "eastNorthGate",
+          "to": "eastOuterNorth"
+        },
+        {
+          "from": "southEast",
+          "to": "eastSouthGate"
+        },
+        {
+          "from": "eastSouthGate",
+          "to": "eastOuterSouth"
+        },
+        {
+          "from": "eastOuterSouth",
+          "to": "eastOuterNorth"
+        },
+        {
+          "from": "patrol2Stop0",
+          "to": "patrol2Stop1"
+        },
+        {
+          "from": "patrol2Stop1",
+          "to": "patrol2Stop2"
+        },
+        {
+          "from": "patrol3Stop0",
+          "to": "patrol3Stop1"
+        },
+        {
+          "from": "patrol3Stop1",
+          "to": "patrol3Stop2"
+        },
+        {
+          "from": "patrol4Stop0",
+          "to": "patrol4Stop1"
+        },
+        {
+          "from": "patrol4Stop1",
+          "to": "patrol4Stop2"
+        },
+        {
+          "from": "patrol5Stop0",
+          "to": "patrol5Stop1"
+        },
+        {
+          "from": "patrol5Stop1",
+          "to": "patrol5Stop2"
+        },
+        {
+          "from": "patrol6Stop0",
+          "to": "patrol6Stop1"
+        },
+        {
+          "from": "patrol6Stop1",
+          "to": "patrol6Stop2"
+        },
+        {
+          "from": "patrol7Stop0",
+          "to": "patrol7Stop1"
+        },
+        {
+          "from": "patrol7Stop1",
+          "to": "patrol7Stop2"
+        },
+        {
+          "from": "patrol8Stop0",
+          "to": "patrol8Stop1"
+        },
+        {
+          "from": "patrol8Stop1",
+          "to": "patrol8Stop2"
+        }
+      ]
+    },
+    "markings": {
+      "west": {
+        "color": "#628c83",
+        "points": [
+          [11.2, 6.9],
+          [16.65, 6.9]
+        ]
+      },
+      "east": {
+        "color": "#628c83",
+        "points": [
+          [-11.2, -7.45],
+          [-17, -7.45]
+        ]
+      }
+    },
+    "player": { "x": 0, "z": 20.2, "heading": 3.141592653589793 },
+    "rosters": [
+      {
+        "id": "roster-1",
+        "name": "内周を追う突撃",
+        "enemies": [
+          {
+            "id": "tank-1",
+            "type": "sentry",
+            "relocate": true
+          },
+          {
+            "id": "tank-2",
+            "type": "sentry",
+            "relocate": true
+          },
+          {
+            "id": "tank-3",
+            "type": "rush",
+            "stopTime": 1.79
+          },
+          {
+            "id": "tank-4",
+            "type": "marksman",
+            "stopTime": 1.9100000000000001
+          },
+          {
+            "id": "tank-5",
+            "type": "rush",
+            "stopTime": 2.0300000000000002
+          },
+          {
+            "id": "tank-6",
+            "type": "ricochet",
+            "stopTime": 2.15
+          },
+          {
+            "id": "tank-7",
+            "type": "layer",
+            "stopTime": 2.27
+          },
+          {
+            "id": "tank-8",
+            "type": "marksman",
+            "stopTime": 2.39
+          },
+          {
+            "id": "tank-9",
+            "type": "ricochet",
+            "stopTime": 2.51
+          }
+        ]
+      },
+      {
+        "id": "roster-2",
+        "name": "連絡口への敷設",
+        "enemies": [
+          {
+            "id": "tank-1",
+            "type": "sentry",
+            "relocate": true
+          },
+          {
+            "id": "tank-2",
+            "type": "sentry",
+            "relocate": true
+          },
+          {
+            "id": "tank-3",
+            "type": "rush",
+            "stopTime": 1.79
+          },
+          {
+            "id": "tank-4",
+            "type": "marksman",
+            "stopTime": 1.9100000000000001
+          },
+          {
+            "id": "tank-5",
+            "type": "layer",
+            "stopTime": 2.0300000000000002
+          },
+          {
+            "id": "tank-6",
+            "type": "ricochet",
+            "stopTime": 2.15
+          },
+          {
+            "id": "tank-7",
+            "type": "layer",
+            "stopTime": 2.27
+          },
+          {
+            "id": "tank-8",
+            "type": "marksman",
+            "stopTime": 2.39
+          },
+          {
+            "id": "tank-9",
+            "type": "marksman",
+            "stopTime": 2.51
+          }
+        ]
+      }
+    ],
+    "deployments": [
+      {
+        "id": "deployment-1",
+        "name": "標準配置",
+        "enemies": [
+          {
+            "enemy": "tank-1",
+            "spawn": { "x": 6.2, "z": -16.55, "heading": -0.16363679951688934 }
+          },
+          {
+            "enemy": "tank-2",
+            "spawn": { "x": -6.9, "z": -16.55, "heading": 0.18172769228001986 }
+          },
+          {
+            "enemy": "tank-3",
+            "spawn": { "x": -4.15, "z": -3.85, "heading": 0 },
+            "route": {
+              "stops": [
+                "patrol2Stop0",
+                "patrol2Stop1",
+                "patrol2Stop2"
+              ],
+              "start": "patrol2Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "southEast",
+                  "eastSouthGate",
+                  "eastInner",
+                  "southCap",
+                  "patrol2Stop0",
+                  "patrol2Stop1",
+                  "patrol2Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-4",
+            "spawn": { "x": -22.4, "z": -9.9, "heading": 0 },
+            "route": {
+              "stops": [
+                "patrol3Stop0",
+                "patrol3Stop1",
+                "patrol3Stop2"
+              ],
+              "start": "patrol3Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "eastNorthGate",
+                  "eastSouthGate",
+                  "eastOuterSouth",
+                  "patrol3Stop0",
+                  "patrol3Stop1",
+                  "patrol3Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-5",
+            "spawn": { "x": 4.25, "z": -7.6, "heading": 0 },
+            "route": {
+              "stops": [
+                "patrol4Stop0",
+                "patrol4Stop1",
+                "patrol4Stop2"
+              ],
+              "start": "patrol4Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westInner",
+                  "westNorthGate",
+                  "westSouthGate",
+                  "patrol4Stop0",
+                  "patrol4Stop1",
+                  "patrol4Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-6",
+            "spawn": { "x": 20.8, "z": -9.9, "heading": -0.13970887428916343 },
+            "route": {
+              "stops": [
+                "patrol5Stop0",
+                "patrol5Stop1",
+                "patrol5Stop2"
+              ],
+              "start": "patrol5Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westNorthGate",
+                  "westSouthGate",
+                  "westOuterSouth",
+                  "patrol5Stop0",
+                  "patrol5Stop1",
+                  "patrol5Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-7",
+            "spawn": { "x": -22.15, "z": -15.8, "heading": -2.6779450445889865 },
+            "route": {
+              "stops": [
+                "patrol6Stop0",
+                "patrol6Stop1",
+                "patrol6Stop2"
+              ],
+              "start": "patrol6Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "eastOuterNorth",
+                  "eastNorthGate",
+                  "eastOuterCap",
+                  "patrol6Stop0",
+                  "patrol6Stop1",
+                  "patrol6Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-8",
+            "spawn": { "x": 23, "z": -16.35, "heading": -0.15264932839526543 },
+            "route": {
+              "stops": [
+                "patrol7Stop0",
+                "patrol7Stop1",
+                "patrol7Stop2"
+              ],
+              "start": "patrol7Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westOuterNorth",
+                  "westNorthGate",
+                  "westOuterCap",
+                  "patrol7Stop0",
+                  "patrol7Stop1",
+                  "patrol7Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-9",
+            "spawn": { "x": -0.6, "z": -15.85, "heading": 2.896613990462929 },
+            "route": {
+              "stops": [
+                "patrol8Stop0",
+                "patrol8Stop1",
+                "patrol8Stop2"
+              ],
+              "start": "patrol8Stop0",
+              "tactics": {
+                "group": "north",
+                "openings": [
+                  "northCap",
+                  "eastNorthGate",
+                  "westNorthGate",
+                  "patrol8Stop0",
+                  "patrol8Stop1",
+                  "patrol8Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "deployment-2",
+        "name": "側道から前進",
+        "enemies": [
+          {
+            "enemy": "tank-1",
+            "spawn": { "x": 6.2, "z": -16.55, "heading": -0.16363679951688934 }
+          },
+          {
+            "enemy": "tank-2",
+            "spawn": { "x": -6.9, "z": -16.55, "heading": 0.18172769228001986 }
+          },
+          {
+            "enemy": "tank-3",
+            "spawn": { "x": -4.15, "z": -3.85, "heading": 0 },
+            "route": {
+              "stops": [
+                "patrol2Stop0",
+                "patrol2Stop1",
+                "patrol2Stop2"
+              ],
+              "start": "patrol2Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "southEast",
+                  "eastSouthGate",
+                  "eastInner",
+                  "southCap",
+                  "patrol2Stop0",
+                  "patrol2Stop1",
+                  "patrol2Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-4",
+            "spawn": { "x": -22.4, "z": -9.0425, "heading": 0 },
+            "route": {
+              "stops": [
+                "patrol3Stop0",
+                "patrol3Stop1",
+                "patrol3Stop2"
+              ],
+              "start": "patrol3Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "eastNorthGate",
+                  "eastSouthGate",
+                  "eastOuterSouth",
+                  "patrol3Stop0",
+                  "patrol3Stop1",
+                  "patrol3Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-5",
+            "spawn": { "x": 4.25, "z": -6.39, "heading": 0 },
+            "route": {
+              "stops": [
+                "patrol4Stop0",
+                "patrol4Stop1",
+                "patrol4Stop2"
+              ],
+              "start": "patrol4Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westInner",
+                  "westNorthGate",
+                  "westSouthGate",
+                  "patrol4Stop0",
+                  "patrol4Stop1",
+                  "patrol4Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-6",
+            "spawn": { "x": 20.642500000000002, "z": -8.780000000000001, "heading": -0.13970887428916343 },
+            "route": {
+              "stops": [
+                "patrol5Stop0",
+                "patrol5Stop1",
+                "patrol5Stop2"
+              ],
+              "start": "patrol5Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westNorthGate",
+                  "westSouthGate",
+                  "westOuterSouth",
+                  "patrol5Stop0",
+                  "patrol5Stop1",
+                  "patrol5Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-7",
+            "spawn": { "x": -22.7275, "z": -16.955, "heading": -2.6779450445889865 },
+            "route": {
+              "stops": [
+                "patrol6Stop0",
+                "patrol6Stop1",
+                "patrol6Stop2"
+              ],
+              "start": "patrol6Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "eastOuterNorth",
+                  "eastNorthGate",
+                  "eastOuterCap",
+                  "patrol6Stop0",
+                  "patrol6Stop1",
+                  "patrol6Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-8",
+            "spawn": { "x": 22.895, "z": -15.6675, "heading": -0.15264932839526543 },
+            "route": {
+              "stops": [
+                "patrol7Stop0",
+                "patrol7Stop1",
+                "patrol7Stop2"
+              ],
+              "start": "patrol7Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westOuterNorth",
+                  "westNorthGate",
+                  "westOuterCap",
+                  "patrol7Stop0",
+                  "patrol7Stop1",
+                  "patrol7Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-9",
+            "spawn": { "x": -0.38, "z": -16.73, "heading": 2.896613990462929 },
+            "route": {
+              "stops": [
+                "patrol8Stop0",
+                "patrol8Stop1",
+                "patrol8Stop2"
+              ],
+              "start": "patrol8Stop0",
+              "tactics": {
+                "group": "north",
+                "openings": [
+                  "northCap",
+                  "eastNorthGate",
+                  "westNorthGate",
+                  "patrol8Stop0",
+                  "patrol8Stop1",
+                  "patrol8Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "fixed": {
+      "roster": "roster-1",
+      "deployment": "deployment-1"
+    },
+    "candidates": [
+      {
+        "roster": "roster-1",
+        "deployment": "deployment-1"
+      },
+      {
+        "roster": "roster-2",
+        "deployment": "deployment-1"
+      },
+      {
+        "roster": "roster-1",
+        "deployment": "deployment-2"
+      },
+      {
+        "roster": "roster-2",
+        "deployment": "deployment-2"
+      }
+    ],
+    "counterfire": true,
+    "validation": {
+      "destinations": [
+        "startWest",
+        "startEast",
+        "southCap",
+        "northCap",
+        "westInner",
+        "eastInner",
+        "westSouthGate",
+        "eastSouthGate",
+        "westNorthGate",
+        "eastNorthGate",
+        "westOuterSouth",
+        "eastOuterSouth",
+        "westOuterNorth",
+        "eastOuterNorth",
+        "westOuterCap",
+        "eastOuterCap",
+        "outerBridge"
+      ]
+    }
+  },
+  {
+    "version": 1,
+    "id": "partitions",
+    "name": "壊れる仕切りの区画",
+    "instruction": "中央の土嚢を開けると奥の砲塔まで見通せる。土嚢を残すなら外周、敵マインの点滅にも注意",
+    "width": 56,
+    "depth": 46,
+    "surroundingHeight": -0.98,
+    "walls": [
+      {
+        "id": "center-gate",
+        "x": 0,
+        "z": 0,
+        "width": 8.8,
+        "depth": 1.25,
+        "height": 2.55,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-2",
+        "x": 10.2,
+        "z": 0,
+        "width": 9,
+        "depth": 1.1,
+        "height": 3.05,
+        "material": "reflective"
+      },
+      {
+        "id": "wall-3",
+        "x": -10.2,
+        "z": 0,
+        "width": 9,
+        "depth": 1.1,
+        "height": 3.05,
+        "material": "reflective"
+      },
+      {
+        "id": "wall-4",
+        "x": 0,
+        "z": 11.4,
+        "width": 9.8,
+        "depth": 1.2,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-5",
+        "x": 8.6,
+        "z": 6.5,
+        "width": 5.15,
+        "depth": 1.15,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-6",
+        "x": -11.9,
+        "z": 8.2,
+        "width": 4.75,
+        "depth": 1.25,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-7",
+        "x": 13.7,
+        "z": -11.5,
+        "width": 1.1,
+        "depth": 4.1,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-8",
+        "x": -12.45,
+        "z": -13.6,
+        "width": 1.15,
+        "depth": 4.8,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-9",
+        "x": 21.8,
+        "z": -10.3,
+        "width": 0.7,
+        "depth": 7.5,
+        "height": 3.05,
+        "material": "reflective"
+      },
+      {
+        "id": "wall-10",
+        "x": 0,
+        "z": -15.5,
+        "width": 4.4,
+        "depth": 1.1,
+        "height": 2.35,
+        "material": "breakable"
+      }
+    ],
+    "navigation": {
+      "points": {
+        "entry": { "x": 0, "z": 18.2 },
+        "westEntry": { "x": 8.6, "z": 15.7 },
+        "eastEntry": { "x": -8.6, "z": 15.7 },
+        "approachTop": { "x": -7.13, "z": 14 },
+        "approachInside": { "x": -7.13, "z": 6.9 },
+        "eastWideStart": { "x": -18.7, "z": 14.1 },
+        "eastOuterPivot": { "x": -22, "z": 4.15 },
+        "westSouth": { "x": 18.65, "z": 8.45 },
+        "eastSouth": { "x": -18.45, "z": 9 },
+        "westGap": { "x": 18.85, "z": 1.35 },
+        "eastGap": { "x": -18.85, "z": 1.35 },
+        "westNorth": { "x": 18.9, "z": -6.55 },
+        "eastNorth": { "x": -18.85, "z": -7.3 },
+        "southLink": { "x": 0, "z": 6.1 },
+        "breakFrom": { "x": 0, "z": 2.9 },
+        "breakTo": { "x": 0, "z": -2.9 },
+        "minePost": { "x": -3.05, "z": -3 },
+        "westTurn": { "x": 18.85, "z": 3.05 },
+        "eastTurn": { "x": -18.85, "z": 3.05 },
+        "westBackOfWall": { "x": 18.9, "z": -2.95 },
+        "westCross": { "x": 8.75, "z": -2.95 },
+        "eastBackOfWall": { "x": -18.85, "z": -2.95 },
+        "eastCross": { "x": -8.8, "z": -2.95 },
+        "northWest": { "x": 6.25, "z": -5.9 },
+        "northEast": { "x": -8.15, "z": -7.15 },
+        "rearLink": { "x": -7.7, "z": -19.1 },
+        "farWest": { "x": 8.8, "z": -19.1 },
+        "farWestTurn": { "x": 17.75, "z": -19.1 },
+        "eastRail": { "x": -9.55, "z": -15.9 },
+        "patrol2Stop0": { "x": 13.7, "z": -4.85 },
+        "patrol2Stop1": { "x": 16, "z": -3.55 },
+        "patrol2Stop2": { "x": 18.3, "z": -2.7 },
+        "patrol3Stop0": { "x": -3.3, "z": -3.1 },
+        "patrol3Stop1": { "x": -5.7, "z": -3.1 },
+        "patrol3Stop2": { "x": -7.8, "z": -3.1 },
+        "patrol4Stop0": { "x": -15, "z": 5.15 },
+        "patrol4Stop1": { "x": -18.3, "z": 4.45 },
+        "patrol4Stop2": { "x": -18.6, "z": -2.15 },
+        "patrol5Stop0": { "x": 5.8, "z": -8.8 },
+        "patrol5Stop1": { "x": 5.75, "z": -5.1 },
+        "patrol5Stop2": { "x": 5.6, "z": -3.1 },
+        "patrol6Stop0": { "x": -18.6, "z": -11.7 },
+        "patrol6Stop1": { "x": -20.1, "z": -7.4 },
+        "patrol6Stop2": { "x": -20.6, "z": -4.5 },
+        "patrol7Stop0": { "x": 19.35, "z": -14.8 },
+        "patrol7Stop1": { "x": 18.3, "z": -12.9 },
+        "patrol7Stop2": { "x": 18.4, "z": -10.55 },
+        "patrol8Stop0": { "x": -5.5, "z": -12.05 },
+        "patrol8Stop1": { "x": -6.2, "z": -10.15 },
+        "patrol8Stop2": { "x": -7.65, "z": -8.05 }
+      },
+      "links": [
+        {
+          "from": "entry",
+          "to": "westEntry"
+        },
+        {
+          "from": "westEntry",
+          "to": "westSouth"
+        },
+        {
+          "from": "westSouth",
+          "to": "westGap"
+        },
+        {
+          "from": "westGap",
+          "to": "westBackOfWall"
+        },
+        {
+          "from": "westBackOfWall",
+          "to": "westNorth"
+        },
+        {
+          "from": "westNorth",
+          "to": "farWestTurn"
+        },
+        {
+          "from": "farWestTurn",
+          "to": "farWest"
+        },
+        {
+          "from": "farWest",
+          "to": "rearLink"
+        },
+        {
+          "from": "entry",
+          "to": "eastEntry"
+        },
+        {
+          "from": "eastEntry",
+          "to": "eastWideStart"
+        },
+        {
+          "from": "eastWideStart",
+          "to": "eastSouth"
+        },
+        {
+          "from": "eastSouth",
+          "to": "eastOuterPivot"
+        },
+        {
+          "from": "eastOuterPivot",
+          "to": "eastGap"
+        },
+        {
+          "from": "eastGap",
+          "to": "eastBackOfWall"
+        },
+        {
+          "from": "eastBackOfWall",
+          "to": "eastNorth"
+        },
+        {
+          "from": "eastEntry",
+          "to": "approachTop"
+        },
+        {
+          "from": "approachTop",
+          "to": "approachInside"
+        },
+        {
+          "from": "approachInside",
+          "to": "southLink"
+        },
+        {
+          "from": "southLink",
+          "to": "breakFrom"
+        },
+        {
+          "from": "westGap",
+          "to": "westTurn"
+        },
+        {
+          "from": "westTurn",
+          "to": "breakFrom"
+        },
+        {
+          "from": "breakFrom",
+          "to": "southLink"
+        },
+        {
+          "from": "eastGap",
+          "to": "eastTurn"
+        },
+        {
+          "from": "eastTurn",
+          "to": "breakFrom"
+        },
+        {
+          "from": "westBackOfWall",
+          "to": "westCross"
+        },
+        {
+          "from": "westCross",
+          "to": "breakTo"
+        },
+        {
+          "from": "breakTo",
+          "to": "minePost"
+        },
+        {
+          "from": "westCross",
+          "to": "northWest"
+        },
+        {
+          "from": "eastBackOfWall",
+          "to": "eastCross"
+        },
+        {
+          "from": "eastCross",
+          "to": "northEast"
+        },
+        {
+          "from": "northEast",
+          "to": "eastRail"
+        },
+        {
+          "from": "eastRail",
+          "to": "rearLink"
+        },
+        {
+          "from": "patrol2Stop0",
+          "to": "patrol2Stop1"
+        },
+        {
+          "from": "patrol2Stop1",
+          "to": "patrol2Stop2"
+        },
+        {
+          "from": "patrol3Stop0",
+          "to": "patrol3Stop1"
+        },
+        {
+          "from": "patrol3Stop1",
+          "to": "patrol3Stop2"
+        },
+        {
+          "from": "patrol4Stop0",
+          "to": "patrol4Stop1"
+        },
+        {
+          "from": "patrol4Stop1",
+          "to": "patrol4Stop2"
+        },
+        {
+          "from": "patrol5Stop0",
+          "to": "patrol5Stop1"
+        },
+        {
+          "from": "patrol5Stop1",
+          "to": "patrol5Stop2"
+        },
+        {
+          "from": "patrol6Stop0",
+          "to": "patrol6Stop1"
+        },
+        {
+          "from": "patrol6Stop1",
+          "to": "patrol6Stop2"
+        },
+        {
+          "from": "patrol7Stop0",
+          "to": "patrol7Stop1"
+        },
+        {
+          "from": "patrol7Stop1",
+          "to": "patrol7Stop2"
+        },
+        {
+          "from": "patrol8Stop0",
+          "to": "patrol8Stop1"
+        },
+        {
+          "from": "patrol8Stop1",
+          "to": "patrol8Stop2"
+        }
+      ]
+    },
+    "markings": {
+      "breach": {
+        "color": "#628c83",
+        "points": [
+          [0, 6.1],
+          [0, 2.9]
+        ]
+      }
+    },
+    "player": { "x": 0, "z": 18.2, "heading": 3.141592653589793 },
+    "rosters": [
+      {
+        "id": "roster-1",
+        "name": "仕切り際の敷設",
+        "enemies": [
+          {
+            "id": "tank-1",
+            "type": "sentry",
+            "shotInterval": 2.7,
+            "relocate": true
+          },
+          {
+            "id": "tank-2",
+            "type": "sentry",
+            "relocate": true
+          },
+          {
+            "id": "tank-3",
+            "type": "marksman",
+            "stopTime": 1.79
+          },
+          {
+            "id": "tank-4",
+            "type": "layer",
+            "stopTime": 1.9100000000000001
+          },
+          {
+            "id": "tank-5",
+            "type": "rush",
+            "stopTime": 2.0300000000000002
+          },
+          {
+            "id": "tank-6",
+            "type": "ricochet",
+            "stopTime": 2.15
+          },
+          {
+            "id": "tank-7",
+            "type": "marksman",
+            "stopTime": 2.27
+          },
+          {
+            "id": "tank-8",
+            "type": "rush",
+            "stopTime": 2.39
+          },
+          {
+            "id": "tank-9",
+            "type": "ricochet",
+            "stopTime": 2.51
+          }
+        ]
+      },
+      {
+        "id": "roster-2",
+        "name": "開口の高速直射",
+        "enemies": [
+          {
+            "id": "tank-1",
+            "type": "sentry",
+            "shotInterval": 2.7,
+            "relocate": true
+          },
+          {
+            "id": "tank-2",
+            "type": "sentry",
+            "relocate": true
+          },
+          {
+            "id": "tank-3",
+            "type": "rush",
+            "stopTime": 1.79
+          },
+          {
+            "id": "tank-4",
+            "type": "layer",
+            "stopTime": 1.9100000000000001
+          },
+          {
+            "id": "tank-5",
+            "type": "rush",
+            "stopTime": 2.0300000000000002
+          },
+          {
+            "id": "tank-6",
+            "type": "marksman",
+            "stopTime": 2.15
+          },
+          {
+            "id": "tank-7",
+            "type": "marksman",
+            "stopTime": 2.27
+          },
+          {
+            "id": "tank-8",
+            "type": "rush",
+            "stopTime": 2.39
+          },
+          {
+            "id": "tank-9",
+            "type": "ricochet",
+            "stopTime": 2.51
+          }
+        ]
+      }
+    ],
+    "deployments": [
+      {
+        "id": "deployment-1",
+        "name": "中央の巡回を前進",
+        "enemies": [
+          {
+            "enemy": "tank-1",
+            "spawn": { "x": -0.1, "z": -10.1, "heading": 0.0032154230021948452 }
+          },
+          {
+            "enemy": "tank-2",
+            "spawn": { "x": 10.9, "z": -15.2, "heading": -0.29247022205086415 }
+          },
+          {
+            "enemy": "tank-3",
+            "spawn": { "x": 12, "z": -6.7, "heading": 0.7431697612844461 },
+            "route": {
+              "stops": [
+                "patrol2Stop0",
+                "patrol2Stop1",
+                "patrol2Stop2"
+              ],
+              "start": "patrol2Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westGap",
+                  "westNorth",
+                  "northWest",
+                  "patrol2Stop0",
+                  "patrol2Stop1",
+                  "patrol2Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-4",
+            "spawn": { "x": -3.69, "z": -5.947, "heading": 0.13613896085314076 },
+            "route": {
+              "stops": [
+                "patrol3Stop0",
+                "patrol3Stop1",
+                "patrol3Stop2"
+              ],
+              "start": "patrol3Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "minePost",
+                  "breakTo",
+                  "northEast",
+                  "eastGap",
+                  "patrol3Stop0",
+                  "patrol3Stop1",
+                  "patrol3Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-5",
+            "spawn": { "x": -15.8, "z": 3.65, "heading": 0.48995732625372856 },
+            "route": {
+              "stops": [
+                "patrol4Stop0",
+                "patrol4Stop1",
+                "patrol4Stop2"
+              ],
+              "start": "patrol4Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "approachInside",
+                  "eastGap",
+                  "eastNorth",
+                  "minePost",
+                  "patrol4Stop0",
+                  "patrol4Stop1",
+                  "patrol4Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-6",
+            "spawn": { "x": 6.034, "z": -10.671999999999999, "heading": -0.12435499454676144 },
+            "route": {
+              "stops": [
+                "patrol5Stop0",
+                "patrol5Stop1",
+                "patrol5Stop2"
+              ],
+              "start": "patrol5Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "northWest",
+                  "breakTo",
+                  "westGap",
+                  "patrol5Stop0",
+                  "patrol5Stop1",
+                  "patrol5Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-7",
+            "spawn": { "x": -19.2, "z": -14.2, "heading": 0.23554498072086255 },
+            "route": {
+              "stops": [
+                "patrol6Stop0",
+                "patrol6Stop1",
+                "patrol6Stop2"
+              ],
+              "start": "patrol6Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "eastNorth",
+                  "eastGap",
+                  "patrol6Stop0",
+                  "patrol6Stop1",
+                  "patrol6Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-8",
+            "spawn": { "x": 20.1, "z": -16.65, "heading": -0.38515750636347457 },
+            "route": {
+              "stops": [
+                "patrol7Stop0",
+                "patrol7Stop1",
+                "patrol7Stop2"
+              ],
+              "start": "patrol7Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westNorth",
+                  "westGap",
+                  "patrol7Stop0",
+                  "patrol7Stop1",
+                  "patrol7Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-9",
+            "spawn": { "x": -4.7, "z": -14.25, "heading": -0.348771003583907 },
+            "route": {
+              "stops": [
+                "patrol8Stop0",
+                "patrol8Stop1",
+                "patrol8Stop2"
+              ],
+              "start": "patrol8Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "northEast",
+                  "rearLink",
+                  "minePost",
+                  "patrol8Stop0",
+                  "patrol8Stop1",
+                  "patrol8Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "deployment-2",
+        "name": "標準配置",
+        "enemies": [
+          {
+            "enemy": "tank-1",
+            "spawn": { "x": -0.1, "z": -10.1, "heading": 0.0032154230021948452 }
+          },
+          {
+            "enemy": "tank-2",
+            "spawn": { "x": 10.9, "z": -15.2, "heading": -0.29247022205086415 }
+          },
+          {
+            "enemy": "tank-3",
+            "spawn": { "x": 12, "z": -6.7, "heading": 0.7431697612844461 },
+            "route": {
+              "stops": [
+                "patrol2Stop0",
+                "patrol2Stop1",
+                "patrol2Stop2"
+              ],
+              "start": "patrol2Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westGap",
+                  "westNorth",
+                  "northWest",
+                  "patrol2Stop0",
+                  "patrol2Stop1",
+                  "patrol2Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-4",
+            "spawn": { "x": -3.8, "z": -6.75, "heading": 0.13613896085314076 },
+            "route": {
+              "stops": [
+                "patrol3Stop0",
+                "patrol3Stop1",
+                "patrol3Stop2"
+              ],
+              "start": "patrol3Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "minePost",
+                  "breakTo",
+                  "northEast",
+                  "eastGap",
+                  "patrol3Stop0",
+                  "patrol3Stop1",
+                  "patrol3Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-5",
+            "spawn": { "x": -15.8, "z": 3.65, "heading": 0.48995732625372856 },
+            "route": {
+              "stops": [
+                "patrol4Stop0",
+                "patrol4Stop1",
+                "patrol4Stop2"
+              ],
+              "start": "patrol4Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "approachInside",
+                  "eastGap",
+                  "eastNorth",
+                  "minePost",
+                  "patrol4Stop0",
+                  "patrol4Stop1",
+                  "patrol4Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-6",
+            "spawn": { "x": 6.1, "z": -11.2, "heading": -0.12435499454676144 },
+            "route": {
+              "stops": [
+                "patrol5Stop0",
+                "patrol5Stop1",
+                "patrol5Stop2"
+              ],
+              "start": "patrol5Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "northWest",
+                  "breakTo",
+                  "westGap",
+                  "patrol5Stop0",
+                  "patrol5Stop1",
+                  "patrol5Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-7",
+            "spawn": { "x": -19.2, "z": -14.2, "heading": 0.23554498072086255 },
+            "route": {
+              "stops": [
+                "patrol6Stop0",
+                "patrol6Stop1",
+                "patrol6Stop2"
+              ],
+              "start": "patrol6Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "eastNorth",
+                  "eastGap",
+                  "patrol6Stop0",
+                  "patrol6Stop1",
+                  "patrol6Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-8",
+            "spawn": { "x": 20.1, "z": -16.65, "heading": -0.38515750636347457 },
+            "route": {
+              "stops": [
+                "patrol7Stop0",
+                "patrol7Stop1",
+                "patrol7Stop2"
+              ],
+              "start": "patrol7Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westNorth",
+                  "westGap",
+                  "patrol7Stop0",
+                  "patrol7Stop1",
+                  "patrol7Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-9",
+            "spawn": { "x": -4.7, "z": -14.25, "heading": -0.348771003583907 },
+            "route": {
+              "stops": [
+                "patrol8Stop0",
+                "patrol8Stop1",
+                "patrol8Stop2"
+              ],
+              "start": "patrol8Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "northEast",
+                  "rearLink",
+                  "minePost",
+                  "patrol8Stop0",
+                  "patrol8Stop1",
+                  "patrol8Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "fixed": {
+      "roster": "roster-1",
+      "deployment": "deployment-1"
+    },
+    "candidates": [
+      {
+        "roster": "roster-1",
+        "deployment": "deployment-1"
+      },
+      {
+        "roster": "roster-1",
+        "deployment": "deployment-2"
+      },
+      {
+        "roster": "roster-2",
+        "deployment": "deployment-2"
+      },
+      {
+        "roster": "roster-2",
+        "deployment": "deployment-1"
+      }
+    ],
+    "counterfire": true,
+    "validation": {
+      "destinations": [
+        "westEntry",
+        "eastEntry",
+        "westSouth",
+        "eastSouth",
+        "westGap",
+        "eastGap",
+        "westNorth",
+        "eastNorth",
+        "southLink",
+        "breakFrom",
+        "breakTo",
+        "northWest",
+        "northEast",
+        "rearLink",
+        "farWest"
+      ],
+      "breach": {
+        "wall": "center-gate",
+        "from": "breakFrom",
+        "to": "breakTo"
+      }
+    }
+  },
+  {
+    "version": 1,
+    "id": "partitions-alt-1",
+    "name": "壊れる仕切りの区画",
+    "instruction": "中央の土嚢を開けると奥の砲塔まで見通せる。土嚢を残すなら外周、敵マインの点滅にも注意",
+    "width": 52,
+    "depth": 43,
+    "surroundingHeight": -0.98,
+    "walls": [
+      {
+        "id": "center-gate",
+        "x": 0,
+        "z": 0,
+        "width": 10.2,
+        "depth": 1.25,
+        "height": 2.55,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-2",
+        "x": -10.2,
+        "z": 0,
+        "width": 9,
+        "depth": 1.1,
+        "height": 3.05,
+        "material": "reflective"
+      },
+      {
+        "id": "wall-3",
+        "x": 10.2,
+        "z": 0,
+        "width": 9,
+        "depth": 1.1,
+        "height": 3.05,
+        "material": "reflective"
+      },
+      {
+        "id": "wall-4",
+        "x": 0,
+        "z": 11.4,
+        "width": 9.8,
+        "depth": 1.2,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-5",
+        "x": -8.6,
+        "z": 6.5,
+        "width": 5.15,
+        "depth": 1.15,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-6",
+        "x": 11.9,
+        "z": 8.2,
+        "width": 4.75,
+        "depth": 1.25,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-7",
+        "x": -13.7,
+        "z": -11.5,
+        "width": 1.1,
+        "depth": 4.1,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-8",
+        "x": 12.45,
+        "z": -13.6,
+        "width": 1.15,
+        "depth": 4.8,
+        "height": 2.35,
+        "material": "breakable"
+      },
+      {
+        "id": "wall-9",
+        "x": -21.8,
+        "z": -10.3,
+        "width": 0.7,
+        "depth": 7.5,
+        "height": 3.05,
+        "material": "reflective"
+      },
+      {
+        "id": "wall-10",
+        "x": 0,
+        "z": -15.5,
+        "width": 4.4,
+        "depth": 1.1,
+        "height": 2.35,
+        "material": "breakable"
+      }
+    ],
+    "navigation": {
+      "points": {
+        "entry": { "x": 0, "z": 18.2 },
+        "westEntry": { "x": -8.6, "z": 15.7 },
+        "eastEntry": { "x": 8.6, "z": 15.7 },
+        "approachTop": { "x": 7.13, "z": 14 },
+        "approachInside": { "x": 7.13, "z": 6.9 },
+        "eastWideStart": { "x": 18.7, "z": 14.1 },
+        "eastOuterPivot": { "x": 22, "z": 4.15 },
+        "westSouth": { "x": -18.65, "z": 8.45 },
+        "eastSouth": { "x": 18.45, "z": 9 },
+        "westGap": { "x": -18.85, "z": 1.35 },
+        "eastGap": { "x": 18.85, "z": 1.35 },
+        "westNorth": { "x": -18.9, "z": -6.55 },
+        "eastNorth": { "x": 18.85, "z": -7.3 },
+        "southLink": { "x": 0, "z": 6.1 },
+        "breakFrom": { "x": 0, "z": 2.9 },
+        "breakTo": { "x": 0, "z": -2.9 },
+        "minePost": { "x": 3.05, "z": -3 },
+        "westTurn": { "x": -18.85, "z": 3.05 },
+        "eastTurn": { "x": 18.85, "z": 3.05 },
+        "westBackOfWall": { "x": -18.9, "z": -2.95 },
+        "westCross": { "x": -8.75, "z": -2.95 },
+        "eastBackOfWall": { "x": 18.85, "z": -2.95 },
+        "eastCross": { "x": 8.8, "z": -2.95 },
+        "northWest": { "x": -6.25, "z": -5.9 },
+        "northEast": { "x": 8.15, "z": -7.15 },
+        "rearLink": { "x": 7.7, "z": -19.1 },
+        "farWest": { "x": -8.8, "z": -19.1 },
+        "farWestTurn": { "x": -17.75, "z": -19.1 },
+        "eastRail": { "x": 9.55, "z": -15.9 },
+        "patrol2Stop0": { "x": -13.7, "z": -4.85 },
+        "patrol2Stop1": { "x": -16, "z": -3.55 },
+        "patrol2Stop2": { "x": -18.3, "z": -2.7 },
+        "patrol3Stop0": { "x": 3.3, "z": -3.1 },
+        "patrol3Stop1": { "x": 5.7, "z": -3.1 },
+        "patrol3Stop2": { "x": 7.8, "z": -3.1 },
+        "patrol4Stop0": { "x": 15, "z": 5.15 },
+        "patrol4Stop1": { "x": 18.3, "z": 4.45 },
+        "patrol4Stop2": { "x": 18.6, "z": -2.15 },
+        "patrol5Stop0": { "x": -5.8, "z": -8.8 },
+        "patrol5Stop1": { "x": -5.75, "z": -5.1 },
+        "patrol5Stop2": { "x": -5.6, "z": -3.1 },
+        "patrol6Stop0": { "x": 18.6, "z": -11.7 },
+        "patrol6Stop1": { "x": 20.1, "z": -7.4 },
+        "patrol6Stop2": { "x": 20.6, "z": -4.5 },
+        "patrol7Stop0": { "x": -19.35, "z": -14.8 },
+        "patrol7Stop1": { "x": -18.3, "z": -12.9 },
+        "patrol7Stop2": { "x": -18.4, "z": -10.55 },
+        "patrol8Stop0": { "x": 5.5, "z": -12.05 },
+        "patrol8Stop1": { "x": 6.2, "z": -10.15 },
+        "patrol8Stop2": { "x": 7.65, "z": -8.05 }
+      },
+      "links": [
+        {
+          "from": "entry",
+          "to": "westEntry"
+        },
+        {
+          "from": "westEntry",
+          "to": "westSouth"
+        },
+        {
+          "from": "westSouth",
+          "to": "westGap"
+        },
+        {
+          "from": "westGap",
+          "to": "westBackOfWall"
+        },
+        {
+          "from": "westBackOfWall",
+          "to": "westNorth"
+        },
+        {
+          "from": "westNorth",
+          "to": "farWestTurn"
+        },
+        {
+          "from": "farWestTurn",
+          "to": "farWest"
+        },
+        {
+          "from": "farWest",
+          "to": "rearLink"
+        },
+        {
+          "from": "entry",
+          "to": "eastEntry"
+        },
+        {
+          "from": "eastEntry",
+          "to": "eastWideStart"
+        },
+        {
+          "from": "eastWideStart",
+          "to": "eastSouth"
+        },
+        {
+          "from": "eastSouth",
+          "to": "eastOuterPivot"
+        },
+        {
+          "from": "eastOuterPivot",
+          "to": "eastGap"
+        },
+        {
+          "from": "eastGap",
+          "to": "eastBackOfWall"
+        },
+        {
+          "from": "eastBackOfWall",
+          "to": "eastNorth"
+        },
+        {
+          "from": "eastEntry",
+          "to": "approachTop"
+        },
+        {
+          "from": "approachTop",
+          "to": "approachInside"
+        },
+        {
+          "from": "approachInside",
+          "to": "southLink"
+        },
+        {
+          "from": "southLink",
+          "to": "breakFrom"
+        },
+        {
+          "from": "westGap",
+          "to": "westTurn"
+        },
+        {
+          "from": "westTurn",
+          "to": "breakFrom"
+        },
+        {
+          "from": "breakFrom",
+          "to": "southLink"
+        },
+        {
+          "from": "eastGap",
+          "to": "eastTurn"
+        },
+        {
+          "from": "eastTurn",
+          "to": "breakFrom"
+        },
+        {
+          "from": "westBackOfWall",
+          "to": "westCross"
+        },
+        {
+          "from": "westCross",
+          "to": "breakTo"
+        },
+        {
+          "from": "breakTo",
+          "to": "minePost"
+        },
+        {
+          "from": "westCross",
+          "to": "northWest"
+        },
+        {
+          "from": "eastBackOfWall",
+          "to": "eastCross"
+        },
+        {
+          "from": "eastCross",
+          "to": "northEast"
+        },
+        {
+          "from": "northEast",
+          "to": "eastRail"
+        },
+        {
+          "from": "eastRail",
+          "to": "rearLink"
+        },
+        {
+          "from": "patrol2Stop0",
+          "to": "patrol2Stop1"
+        },
+        {
+          "from": "patrol2Stop1",
+          "to": "patrol2Stop2"
+        },
+        {
+          "from": "patrol3Stop0",
+          "to": "patrol3Stop1"
+        },
+        {
+          "from": "patrol3Stop1",
+          "to": "patrol3Stop2"
+        },
+        {
+          "from": "patrol4Stop0",
+          "to": "patrol4Stop1"
+        },
+        {
+          "from": "patrol4Stop1",
+          "to": "patrol4Stop2"
+        },
+        {
+          "from": "patrol5Stop0",
+          "to": "patrol5Stop1"
+        },
+        {
+          "from": "patrol5Stop1",
+          "to": "patrol5Stop2"
+        },
+        {
+          "from": "patrol6Stop0",
+          "to": "patrol6Stop1"
+        },
+        {
+          "from": "patrol6Stop1",
+          "to": "patrol6Stop2"
+        },
+        {
+          "from": "patrol7Stop0",
+          "to": "patrol7Stop1"
+        },
+        {
+          "from": "patrol7Stop1",
+          "to": "patrol7Stop2"
+        },
+        {
+          "from": "patrol8Stop0",
+          "to": "patrol8Stop1"
+        },
+        {
+          "from": "patrol8Stop1",
+          "to": "patrol8Stop2"
+        }
+      ]
+    },
+    "markings": {
+      "breach": {
+        "color": "#628c83",
+        "points": [
+          [0, 6.1],
+          [0, 2.9]
+        ]
+      }
+    },
+    "player": { "x": 0, "z": 18.2, "heading": 3.141592653589793 },
+    "rosters": [
+      {
+        "id": "roster-1",
+        "name": "仕切り際の敷設",
+        "enemies": [
+          {
+            "id": "tank-1",
+            "type": "sentry",
+            "shotInterval": 2.7,
+            "relocate": true
+          },
+          {
+            "id": "tank-2",
+            "type": "sentry",
+            "relocate": true
+          },
+          {
+            "id": "tank-3",
+            "type": "marksman",
+            "stopTime": 1.79
+          },
+          {
+            "id": "tank-4",
+            "type": "layer",
+            "stopTime": 1.9100000000000001
+          },
+          {
+            "id": "tank-5",
+            "type": "rush",
+            "stopTime": 2.0300000000000002
+          },
+          {
+            "id": "tank-6",
+            "type": "ricochet",
+            "stopTime": 2.15
+          },
+          {
+            "id": "tank-7",
+            "type": "marksman",
+            "stopTime": 2.27
+          },
+          {
+            "id": "tank-8",
+            "type": "rush",
+            "stopTime": 2.39
+          },
+          {
+            "id": "tank-9",
+            "type": "ricochet",
+            "stopTime": 2.51
+          }
+        ]
+      },
+      {
+        "id": "roster-2",
+        "name": "開口の高速直射",
+        "enemies": [
+          {
+            "id": "tank-1",
+            "type": "sentry",
+            "shotInterval": 2.7,
+            "relocate": true
+          },
+          {
+            "id": "tank-2",
+            "type": "sentry",
+            "relocate": true
+          },
+          {
+            "id": "tank-3",
+            "type": "rush",
+            "stopTime": 1.79
+          },
+          {
+            "id": "tank-4",
+            "type": "layer",
+            "stopTime": 1.9100000000000001
+          },
+          {
+            "id": "tank-5",
+            "type": "rush",
+            "stopTime": 2.0300000000000002
+          },
+          {
+            "id": "tank-6",
+            "type": "marksman",
+            "stopTime": 2.15
+          },
+          {
+            "id": "tank-7",
+            "type": "marksman",
+            "stopTime": 2.27
+          },
+          {
+            "id": "tank-8",
+            "type": "rush",
+            "stopTime": 2.39
+          },
+          {
+            "id": "tank-9",
+            "type": "ricochet",
+            "stopTime": 2.51
+          }
+        ]
+      }
+    ],
+    "deployments": [
+      {
+        "id": "deployment-1",
+        "name": "標準配置",
+        "enemies": [
+          {
+            "enemy": "tank-1",
+            "spawn": { "x": 0.1, "z": -10.1, "heading": -0.0032154230021948452 }
+          },
+          {
+            "enemy": "tank-2",
+            "spawn": { "x": -10.9, "z": -15.2, "heading": 0.29247022205086415 }
+          },
+          {
+            "enemy": "tank-3",
+            "spawn": { "x": -12, "z": -6.7, "heading": -0.7431697612844461 },
+            "route": {
+              "stops": [
+                "patrol2Stop0",
+                "patrol2Stop1",
+                "patrol2Stop2"
+              ],
+              "start": "patrol2Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westGap",
+                  "westNorth",
+                  "northWest",
+                  "patrol2Stop0",
+                  "patrol2Stop1",
+                  "patrol2Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-4",
+            "spawn": { "x": 3.8, "z": -6.75, "heading": -0.13613896085314076 },
+            "route": {
+              "stops": [
+                "patrol3Stop0",
+                "patrol3Stop1",
+                "patrol3Stop2"
+              ],
+              "start": "patrol3Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "minePost",
+                  "breakTo",
+                  "northEast",
+                  "eastGap",
+                  "patrol3Stop0",
+                  "patrol3Stop1",
+                  "patrol3Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-5",
+            "spawn": { "x": 15.8, "z": 3.65, "heading": -0.48995732625372856 },
+            "route": {
+              "stops": [
+                "patrol4Stop0",
+                "patrol4Stop1",
+                "patrol4Stop2"
+              ],
+              "start": "patrol4Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "approachInside",
+                  "eastGap",
+                  "eastNorth",
+                  "minePost",
+                  "patrol4Stop0",
+                  "patrol4Stop1",
+                  "patrol4Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-6",
+            "spawn": { "x": -6.1, "z": -11.2, "heading": 0.12435499454676144 },
+            "route": {
+              "stops": [
+                "patrol5Stop0",
+                "patrol5Stop1",
+                "patrol5Stop2"
+              ],
+              "start": "patrol5Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "northWest",
+                  "breakTo",
+                  "westGap",
+                  "patrol5Stop0",
+                  "patrol5Stop1",
+                  "patrol5Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-7",
+            "spawn": { "x": 19.2, "z": -14.2, "heading": -0.23554498072086255 },
+            "route": {
+              "stops": [
+                "patrol6Stop0",
+                "patrol6Stop1",
+                "patrol6Stop2"
+              ],
+              "start": "patrol6Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "eastNorth",
+                  "eastGap",
+                  "patrol6Stop0",
+                  "patrol6Stop1",
+                  "patrol6Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-8",
+            "spawn": { "x": -20.1, "z": -16.65, "heading": 0.38515750636347457 },
+            "route": {
+              "stops": [
+                "patrol7Stop0",
+                "patrol7Stop1",
+                "patrol7Stop2"
+              ],
+              "start": "patrol7Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westNorth",
+                  "westGap",
+                  "patrol7Stop0",
+                  "patrol7Stop1",
+                  "patrol7Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-9",
+            "spawn": { "x": 4.7, "z": -14.25, "heading": 0.348771003583907 },
+            "route": {
+              "stops": [
+                "patrol8Stop0",
+                "patrol8Stop1",
+                "patrol8Stop2"
+              ],
+              "start": "patrol8Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "northEast",
+                  "rearLink",
+                  "minePost",
+                  "patrol8Stop0",
+                  "patrol8Stop1",
+                  "patrol8Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "deployment-2",
+        "name": "中央の巡回を前進",
+        "enemies": [
+          {
+            "enemy": "tank-1",
+            "spawn": { "x": 0.1, "z": -10.1, "heading": -0.0032154230021948452 }
+          },
+          {
+            "enemy": "tank-2",
+            "spawn": { "x": -10.9, "z": -15.2, "heading": 0.29247022205086415 }
+          },
+          {
+            "enemy": "tank-3",
+            "spawn": { "x": -12, "z": -6.7, "heading": -0.7431697612844461 },
+            "route": {
+              "stops": [
+                "patrol2Stop0",
+                "patrol2Stop1",
+                "patrol2Stop2"
+              ],
+              "start": "patrol2Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westGap",
+                  "westNorth",
+                  "northWest",
+                  "patrol2Stop0",
+                  "patrol2Stop1",
+                  "patrol2Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-4",
+            "spawn": { "x": 3.69, "z": -5.947, "heading": -0.13613896085314076 },
+            "route": {
+              "stops": [
+                "patrol3Stop0",
+                "patrol3Stop1",
+                "patrol3Stop2"
+              ],
+              "start": "patrol3Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "minePost",
+                  "breakTo",
+                  "northEast",
+                  "eastGap",
+                  "patrol3Stop0",
+                  "patrol3Stop1",
+                  "patrol3Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-5",
+            "spawn": { "x": 15.8, "z": 3.65, "heading": -0.48995732625372856 },
+            "route": {
+              "stops": [
+                "patrol4Stop0",
+                "patrol4Stop1",
+                "patrol4Stop2"
+              ],
+              "start": "patrol4Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "approachInside",
+                  "eastGap",
+                  "eastNorth",
+                  "minePost",
+                  "patrol4Stop0",
+                  "patrol4Stop1",
+                  "patrol4Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-6",
+            "spawn": { "x": -6.034, "z": -10.671999999999999, "heading": 0.12435499454676144 },
+            "route": {
+              "stops": [
+                "patrol5Stop0",
+                "patrol5Stop1",
+                "patrol5Stop2"
+              ],
+              "start": "patrol5Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "northWest",
+                  "breakTo",
+                  "westGap",
+                  "patrol5Stop0",
+                  "patrol5Stop1",
+                  "patrol5Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-7",
+            "spawn": { "x": 19.2, "z": -14.2, "heading": -0.23554498072086255 },
+            "route": {
+              "stops": [
+                "patrol6Stop0",
+                "patrol6Stop1",
+                "patrol6Stop2"
+              ],
+              "start": "patrol6Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "eastNorth",
+                  "eastGap",
+                  "patrol6Stop0",
+                  "patrol6Stop1",
+                  "patrol6Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-8",
+            "spawn": { "x": -20.1, "z": -16.65, "heading": 0.38515750636347457 },
+            "route": {
+              "stops": [
+                "patrol7Stop0",
+                "patrol7Stop1",
+                "patrol7Stop2"
+              ],
+              "start": "patrol7Stop0",
+              "tactics": {
+                "group": "west",
+                "openings": [
+                  "westNorth",
+                  "westGap",
+                  "patrol7Stop0",
+                  "patrol7Stop1",
+                  "patrol7Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          },
+          {
+            "enemy": "tank-9",
+            "spawn": { "x": 4.7, "z": -14.25, "heading": 0.348771003583907 },
+            "route": {
+              "stops": [
+                "patrol8Stop0",
+                "patrol8Stop1",
+                "patrol8Stop2"
+              ],
+              "start": "patrol8Stop0",
+              "tactics": {
+                "group": "east",
+                "openings": [
+                  "northEast",
+                  "rearLink",
+                  "minePost",
+                  "patrol8Stop0",
+                  "patrol8Stop1",
+                  "patrol8Stop2"
+                ],
+                "flankByReflection": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "fixed": {
+      "roster": "roster-1",
+      "deployment": "deployment-1"
+    },
+    "candidates": [
+      {
+        "roster": "roster-1",
+        "deployment": "deployment-1"
+      },
+      {
+        "roster": "roster-2",
+        "deployment": "deployment-1"
+      },
+      {
+        "roster": "roster-1",
+        "deployment": "deployment-2"
+      },
+      {
+        "roster": "roster-2",
+        "deployment": "deployment-2"
+      }
+    ],
+    "counterfire": true,
+    "validation": {
+      "destinations": [
+        "westEntry",
+        "eastEntry",
+        "westSouth",
+        "eastSouth",
+        "westGap",
+        "eastGap",
+        "westNorth",
+        "eastNorth",
+        "southLink",
+        "breakFrom",
+        "breakTo",
+        "northWest",
+        "northEast",
+        "rearLink",
+        "farWest"
+      ],
+      "breach": {
+        "wall": "center-gate",
+        "from": "breakFrom",
+        "to": "breakTo"
+      }
+    }
+  }
+]

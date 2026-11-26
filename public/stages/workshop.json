@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "id": "workshop",
+  "name": "試作工房",
+  "instruction": "手前の鋼板を見ながら中央の見張り型を狙う。",
+  "width": 30,
+  "depth": 24,
+  "walls": [
+    { "id": "east-plate", "x": 7, "z": 0, "width": 0.8, "depth": 10, "height": 2.7, "material": "reflective" }
+  ],
+  "navigation": {
+    "points": { "fire-post": { "x": -3, "z": 3 }, "retreat": { "x": -6, "z": 8 } },
+    "links": [{ "from": "fire-post", "to": "retreat" }]
+  },
+  "markings": {
+    "approach": { "color": "#628c83", "points": [[-6, 8], [-3, 3]] }
+  },
+  "player": { "x": -6, "z": 8, "heading": 3.141592653589793 },
+  "rosters": [
+    { "id": "guard", "name": "見張り一台", "enemies": [{ "id": "watch", "type": "sentry", "shotInterval": 3.8 }] }
+  ],
+  "deployments": [
+    {
+      "id": "standard",
+      "name": "工房奥",
+      "enemies": [{ "enemy": "watch", "spawn": { "x": -3, "z": -7, "heading": 1.2 } }]
+    }
+  ],
+  "fixed": { "roster": "guard", "deployment": "standard" },
+  "validation": { "destinations": ["fire-post", "retreat"] }
+}

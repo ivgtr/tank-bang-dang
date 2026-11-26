@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#202923" />
+    <meta name="description" content="車両と塗装を選び、戦車の後方視点で遊ぶブラウザ向け3Dタンクシューティング。" />
+    <link rel="icon" href="/assets/mark.png" type="image/png" />
+    <title>TANK! BANG! DANG!</title>
+  </head>
+  <body>
+    <main class="game" id="game-shell">
+      <section class="arena" aria-label="射撃訓練場と車両選択" tabindex="-1">
+        <div class="garage" id="garage" data-screen="title">
+          <figure class="vehicle-preview" id="vehicle-preview" aria-hidden="true"></figure>
+          <div class="title-menu" id="title-menu">
+            <h1 class="wordmark" id="title-title" tabindex="-1" aria-label="TANK! BANG! DANG!"><span>TANK!</span> <span>BANG!</span> <span>DANG!</span></h1>
+            <nav class="title-actions" aria-label="メインメニュー">
+              <button class="command" id="standard-deploy" type="button">出撃</button>
+              <button class="command" id="garage-open" type="button">ガレージ</button>
+              <button class="command" id="sortie-open" type="button" aria-controls="sortie-settings">単面出撃</button>
+              <button class="command custom-open" id="custom-open" type="button" aria-controls="sortie-settings">自作面テスト</button>
+            </nav>
+          </div>
+          <section class="sortie-settings" id="sortie-settings" aria-labelledby="sortie-title" hidden>
+            <header class="sortie-header">
+              <h2 id="sortie-title" tabindex="-1">単面出撃</h2>
+              <button class="sortie-back" id="sortie-back" type="button"><span aria-hidden="true">←</span> タイトルへ</button>
+            </header>
+            <article class="sortie-sheet" aria-labelledby="sortie-stage-name">
+              <div class="sortie-brief">
+                <nav class="sortie-stage-switch" id="sortie-stage-switch" aria-label="公式の戦場を選ぶ">
+                  <button class="sortie-step" id="sortie-prev" type="button" aria-label="前の面"><span aria-hidden="true"></span></button>
+                  <span id="sortie-position"></span>
+                  <button class="sortie-step" id="sortie-next" type="button" aria-label="次の面"><span aria-hidden="true"></span></button>
+                </nav>
+                <h3 id="sortie-stage-name" aria-live="polite"></h3>
+                <p class="sortie-decision" id="sortie-decision" hidden></p>
+              </div>
+              <figure class="sortie-figure" id="sortie-figure" hidden>
+                <div class="sortie-visual">
+                  <div class="sortie-map" id="sortie-map" role="img" aria-label="戦場と出撃地点の3Dプレビュー"></div>
+                </div>
+                <figcaption class="sortie-inspection">
+                  <div class="sortie-map-key">
+                    <span class="map-key-steel">反射壁</span>
+                    <span class="map-key-cover">破壊壁</span>
+                    <p id="sortie-map-meta" hidden>基準の盤面</p>
+                  </div>
+                  <button class="sortie-focus" id="sortie-focus" type="button">出撃地点を見る</button>
+                </figcaption>
+              </figure>
+              <div class="sortie-file" id="sortie-file" hidden>
+                <p id="sortie-file-message" role="status"></p>
+                <div class="sortie-file-actions">
+                  <input class="visually-hidden" id="stage-file" type="file" tabindex="-1" aria-label="ステージJSON" accept=".json,application/json">
+                  <button class="command" id="stage-file-open" type="button">JSONを開く</button>
+                  <button class="command" id="stage-example" type="button">見本を読む</button>
+                  <a href="./stages/workshop.json" download>見本を保存</a>
+                </div>
+              </div>
+              <div class="sortie-conditions">
+                <button class="command" id="sortie-mode-open" type="button" aria-haspopup="dialog" aria-controls="sortie-orders" hidden>配置を選ぶ</button>
+                <p id="sortie-error" role="alert"></p>
+              </div>
+              <nav class="sortie-actions" id="sortie-actions" aria-label="出撃操作" hidden>
+                <button class="command sortie-launch" id="sortie-deploy" type="button">出撃</button>
+                <button class="command" id="sortie-garage" type="button">装備を選ぶ</button>
+              </nav>
+            </article>
+            <dialog class="sortie-orders" id="sortie-orders" aria-labelledby="sortie-orders-title">
+              <div class="sortie-order-page" id="sortie-mode-page">
+                <h3 id="sortie-orders-title" tabindex="-1">配置を選ぶ</h3>
+                <nav class="sortie-modes" id="sortie-mode" aria-label="配置の決め方"></nav>
+              </div>
+              <form class="sortie-order-page" id="sortie-seed-page" aria-labelledby="sortie-draw-title" hidden>
+                <h3 id="sortie-draw-title"></h3>
+                <label class="sortie-seed">シード
+                  <input id="sortie-seed" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="自動" aria-describedby="sortie-order-error">
+                </label>
+                <p id="sortie-order-error" role="alert"></p>
+                <button class="command" id="sortie-mode-apply" type="submit">この条件で戻る</button>
+              </form>
+              <button class="command" id="sortie-mode-back" type="button">戻る</button>
+            </dialog>
+          </section>
+          <form class="loadout" id="loadout" hidden>
+            <h2 id="garage-title" tabindex="-1">ガレージ</h2>
+            <div class="garage-controls">
+              <nav class="garage-stations" aria-label="調整する部位">
+                <button type="button" class="station" data-station="hull" aria-pressed="true" aria-controls="hull-options">車体パーツ</button>
+                <button type="button" class="station" data-station="auxiliary" aria-pressed="false" aria-controls="auxiliary-options">補助装備</button>
+                <button type="button" class="station" data-station="vehicle" aria-pressed="false" aria-controls="vehicle-options">車両</button>
+                <button type="button" class="station" data-station="paint" aria-pressed="false" aria-controls="paint-options">塗装</button>
+              </nav>
+              <fieldset id="hull-options" data-options="hull">
+                <legend class="visually-hidden">車体パーツ</legend>
+                <div class="choices" id="hull-choices"></div>
+              </fieldset>
+              <fieldset id="auxiliary-options" data-options="auxiliary" hidden>
+                <legend class="visually-hidden">補助装備</legend>
+                <div class="choices" id="auxiliary-choices"></div>
+              </fieldset>
+              <fieldset id="vehicle-options" data-options="vehicle" hidden>
+                <legend class="visually-hidden">車両</legend>
+                <div class="choices" id="vehicle-choices"></div>
+              </fieldset>
+              <fieldset id="paint-options" data-options="paint" hidden>
+                <legend class="visually-hidden">塗装</legend>
+                <div class="choices" id="paint-choices"></div>
+              </fieldset>
+              <p class="equipment-effect" id="equipment-effect" role="status"></p>
+              <div class="garage-actions">
+                <button class="command" id="deploy" type="submit">出撃</button>
+                <button class="command" id="garage-back" type="button">戻る</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="battle" id="battle" hidden>
+          <div id="viewport" class="viewport"></div>
+          <div class="hp-status" role="status">
+            <span class="visually-hidden" id="player-hp-value"></span>
+            <div class="hp-pips" id="player-hp-pips" aria-hidden="true"></div>
+          </div>
+          <div class="reticle" id="reticle" aria-hidden="true"></div>
+          <p id="capture-note" role="status" hidden>左右の端にマウスを置くと見回せます。</p>
+          <div class="overlay resume-overlay" id="resume" role="dialog" aria-labelledby="resume-title" hidden>
+            <div class="result pause-panel">
+              <p class="eyebrow" id="pause-mission"></p>
+              <h2 id="resume-title">一時停止</h2>
+              <p class="stage-instruction" id="pause-instruction"></p>
+              <p class="stage-instruction" id="pause-progress" hidden></p>
+              <div data-controls></div>
+              <p class="mission-seed" id="mission-seed" hidden></p>
+              <div class="result-actions">
+                <button class="command" id="resume-button" type="button">操作を再開</button>
+                <button class="command" id="reset" type="button">リトライ</button>
+                <button class="command draw-again" type="button" hidden>引き直して出撃</button>
+                <button class="command return-title" type="button">タイトルへ</button>
+              </div>
+            </div>
+          </div>
+          <div class="overlay match-overlay" id="match-result" role="dialog" aria-labelledby="result-title" hidden>
+            <div class="result">
+              <p class="eyebrow" id="result-caption"></p>
+              <h2 id="result-title" tabindex="-1"></h2>
+              <div class="result-actions">
+                <button class="command" id="next-mission" type="button" hidden>次のミッションへ</button>
+                <button class="command" id="play-again" type="button">もう一度遊ぶ</button>
+                <button class="command draw-again" type="button" hidden>引き直して出撃</button>
+                <button class="command return-title" type="button">タイトルへ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overlay" id="unavailable" role="alert" hidden>
+          <div class="result">
+            <h2>3D描画を開始できませんでした</h2>
+            <p>WebGL 2 が有効なブラウザで開いてください。</p>
+          </div>
+        </div>
+        <div class="scene-transition" id="scene-transition" aria-hidden="true"></div>
+      </section>
+
+      <svg class="part-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="part-stabilizers" viewBox="0 0 32 32">
+          <path d="M8 7h16v4H8zM10 12v12m12-12v12M6 25h8m4 0h8" />
+          <path d="M7 19h6m6 0h6" />
+        </symbol>
+        <symbol id="part-armor" viewBox="0 0 32 32">
+          <path d="M6 22 11 8h14l-5 14H6Zm0 0 3 3h13l5-14-2-3M12 18h7" />
+        </symbol>
+        <symbol id="part-mine" viewBox="0 0 32 32">
+          <path d="M5 19a11 5 0 0 0 22 0v3a11 5 0 0 1-22 0z" />
+          <ellipse cx="16" cy="18" rx="11" ry="5" />
+          <path d="M13 16v-3h6v3" />
+        </symbol>
+        <symbol id="part-smoke" viewBox="0 0 32 32">
+          <path d="m8 25-3-2 9-14 4 2-8 14H8Zm10 0-3-2 9-14 4 2-8 14h-2ZM16 6l1-2m9 2 1-2" />
+        </symbol>
+      </svg>
+
+      <template id="controls-template">
+        <div class="controls" aria-label="操作方法">
+          <span class="control"><span class="keys"><kbd>W</kbd><kbd>S</kbd></span> 前進・後退</span>
+          <span class="control"><span class="keys"><kbd>A</kbd><kbd>D</kbd></span> 車体旋回</span>
+          <span class="control"><kbd>マウス</kbd> 視点・照準</span>
+          <span class="control"><kbd>左クリック</kbd> 射撃</span>
+          <span class="control"><kbd>Q</kbd> 補助装備</span>
+          <span class="control"><kbd>Esc</kbd> 一時停止</span>
+        </div>
+      </template>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

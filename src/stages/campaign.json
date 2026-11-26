@@ -1,0 +1,313 @@
+[
+  {
+    "number": 1,
+    "decision": "試射堤の左から見張りを直射するか、右の校正板を一度だけ使うかを選ぶ。",
+    "aiSeed": 528,
+    "fixed": {
+      "stage": "school-yard",
+      "roster": "garrison",
+      "deployment": "posts"
+    },
+    "stages": [
+      "school-yard",
+      "range-intro"
+    ],
+    "draw": {
+      "stage": "fixed",
+      "roster": "fixed",
+      "deployment": "fixed"
+    }
+  },
+  {
+    "number": 2,
+    "decision": "検問所の分離帯を使い、入口の巡回と奥の見張りを一台ずつ切り分ける。",
+    "aiSeed": 37,
+    "fixed": {
+      "stage": "inspection-lock",
+      "roster": "garrison",
+      "deployment": "posts"
+    },
+    "stages": [
+      "inspection-lock",
+      "range-pincer"
+    ],
+    "draw": {
+      "stage": "fixed",
+      "roster": "fixed",
+      "deployment": "fixed"
+    }
+  },
+  {
+    "number": 3,
+    "decision": "荷積み口で巡回を待つか、車路を渡って反対のドックを先に押さえる。",
+    "aiSeed": 73,
+    "fixed": {
+      "stage": "loading-docks",
+      "roster": "garrison",
+      "deployment": "posts"
+    },
+    "stages": [
+      "loading-docks",
+      "supply-yard"
+    ],
+    "draw": {
+      "stage": "fixed",
+      "roster": "fixed",
+      "deployment": "fixed"
+    }
+  },
+  {
+    "number": 4,
+    "decision": "工場のシャッター奥を鋼板で狙い、側道から突撃が来たら位置を捨てる。",
+    "aiSeed": 37,
+    "conceptId": "generated-bank",
+    "fixed": {
+      "stage": "deflection-shop",
+      "roster": "garrison",
+      "deployment": "posts"
+    },
+    "stages": [
+      "deflection-shop",
+      "bank-wall",
+      "bank-wall-alt-1",
+      "bank-wall-alt-2"
+    ],
+    "draw": {
+      "stage": "fixed",
+      "roster": "random",
+      "deployment": "random"
+    }
+  },
+  {
+    "number": 5,
+    "decision": "交差点に出る前に左右の砲塔を見て、どちらの島へ退けば一方の射線が切れるかを選ぶ。",
+    "aiSeed": 38,
+    "conceptId": "generated-crossfire",
+    "fixed": {
+      "stage": "two-watch-posts",
+      "roster": "garrison",
+      "deployment": "posts"
+    },
+    "stages": [
+      "two-watch-posts",
+      "crossfire",
+      "crossfire-alt-1",
+      "crossfire-alt-2"
+    ],
+    "draw": {
+      "stage": "fixed",
+      "roster": "random",
+      "deployment": "random"
+    }
+  },
+  {
+    "number": 6,
+    "decision": "中央の長い仕切りで追跡を切り、南の折返しと北の連絡口のどちらに先回りするかを読む。",
+    "aiSeed": 42,
+    "conceptId": "generated-pursuit",
+    "fixed": {
+      "stage": "switchback-spine",
+      "roster": "garrison",
+      "deployment": "posts"
+    },
+    "stages": [
+      "switchback-spine",
+      "pursuit",
+      "pursuit-alt-1"
+    ],
+    "draw": {
+      "stage": "fixed",
+      "roster": "random",
+      "deployment": "random"
+    }
+  },
+  {
+    "number": 7,
+    "decision": "中央の関門で迫る突撃を止めるか、貨物線脇の鋼板で奥の砲塔を止めるかを選ぶ。",
+    "aiSeed": 36,
+    "conceptId": "generated-first-strike",
+    "fixed": {
+      "stage": "freight-checkpoint",
+      "roster": "garrison",
+      "deployment": "posts"
+    },
+    "stages": [
+      "freight-checkpoint",
+      "first-strike",
+      "first-strike-alt-1"
+    ],
+    "draw": {
+      "stage": "fixed",
+      "roster": "random",
+      "deployment": "random"
+    }
+  },
+  {
+    "number": 8,
+    "decision": "共用回廊を使って片側の砲火を切り、反対の格納庫からどの曲がり角に敵が出るか読む。",
+    "aiSeed": 42,
+    "conceptId": "generated-districts",
+    "fixed": {
+      "stage": "paired-sheds",
+      "roster": "garrison",
+      "deployment": "posts"
+    },
+    "stages": [
+      "paired-sheds",
+      "districts",
+      "districts-alt-1"
+    ],
+    "draw": {
+      "stage": "fixed",
+      "roster": "random",
+      "deployment": "random"
+    }
+  },
+  {
+    "number": 9,
+    "decision": "反射弾とマインのある外周を回るか、整備門を開けて新たに通る直射と引き換えに近道を作る。",
+    "aiSeed": 36,
+    "conceptId": "generated-escape",
+    "fixed": {
+      "stage": "escape-weir",
+      "roster": "garrison",
+      "deployment": "posts"
+    },
+    "stages": [
+      "escape-weir",
+      "escape",
+      "escape-alt-1"
+    ],
+    "draw": {
+      "stage": "fixed",
+      "roster": "random",
+      "deployment": "random"
+    }
+  },
+  {
+    "number": 10,
+    "decision": "二つの屈曲を抜ける間に、接近する前衛と奥の高速弾のうち、先に止める射線を決める。",
+    "aiSeed": 42,
+    "conceptId": "generated-overlap",
+    "fixed": {
+      "stage": "transfer-bend",
+      "roster": "garrison",
+      "deployment": "posts"
+    },
+    "stages": [
+      "transfer-bend",
+      "overlap",
+      "overlap-alt-1"
+    ],
+    "draw": {
+      "stage": "fixed",
+      "roster": "random",
+      "deployment": "random"
+    }
+  },
+  {
+    "number": 11,
+    "decision": "手前の鋼板に一発預けるか、敵が撃った直後に離れた点検台へ渡るかを選ぶ。",
+    "aiSeed": 36,
+    "conceptId": "generated-plaza",
+    "fixed": {
+      "stage": "stepped-hardstand",
+      "roster": "garrison",
+      "deployment": "posts"
+    },
+    "stages": [
+      "stepped-hardstand",
+      "plaza",
+      "plaza-alt-1"
+    ],
+    "draw": {
+      "stage": "fixed",
+      "roster": "random",
+      "deployment": "random"
+    }
+  },
+  {
+    "number": 12,
+    "decision": "長い内周で突撃を引きつけ、南のピット口で外へ抜けるか、北の逆回りで敷設位置を避ける。",
+    "aiSeed": 42,
+    "conceptId": "generated-circuit",
+    "fixed": {
+      "stage": "test-circuit",
+      "roster": "garrison",
+      "deployment": "posts"
+    },
+    "stages": [
+      "test-circuit",
+      "circuit",
+      "circuit-alt-1"
+    ],
+    "draw": {
+      "stage": "fixed",
+      "roster": "random",
+      "deployment": "random"
+    }
+  },
+  {
+    "number": 13,
+    "decision": "中央の隔壁を落として短く抜けるか、見張りの射線を残さず外周を回るか選ぶ。",
+    "aiSeed": 36,
+    "conceptId": "generated-partitions",
+    "fixed": {
+      "stage": "partition-works",
+      "roster": "garrison",
+      "deployment": "posts"
+    },
+    "stages": [
+      "partition-works",
+      "partitions",
+      "partitions-alt-1"
+    ],
+    "draw": {
+      "stage": "fixed",
+      "roster": "fixed",
+      "deployment": "fixed"
+    }
+  },
+  {
+    "number": 14,
+    "decision": "狭い角で射線を一つずつ出し、高速直射型と手前まで反射で届く敵のどちらを先に止めるか選ぶ。",
+    "aiSeed": 42,
+    "conceptId": "generated-pocket",
+    "fixed": {
+      "stage": "knife-corners",
+      "roster": "garrison",
+      "deployment": "posts"
+    },
+    "stages": [
+      "knife-corners",
+      "pocket",
+      "pocket-alt-1"
+    ],
+    "draw": {
+      "stage": "fixed",
+      "roster": "random",
+      "deployment": "random"
+    }
+  },
+  {
+    "number": 15,
+    "decision": "広場の高速弾を止めてから車庫へ入るか、南の横断路から敷設型を先に落とすかを選ぶ。",
+    "aiSeed": 36,
+    "conceptId": "generated-junction",
+    "fixed": {
+      "stage": "dispatch-terminal",
+      "roster": "garrison",
+      "deployment": "posts"
+    },
+    "stages": [
+      "dispatch-terminal",
+      "junction",
+      "junction-alt-1"
+    ],
+    "draw": {
+      "stage": "fixed",
+      "roster": "random",
+      "deployment": "random"
+    }
+  }
+]

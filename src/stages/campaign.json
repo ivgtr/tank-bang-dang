@@ -309,5 +309,45 @@
       "roster": "random",
       "deployment": "random"
     }
+  },
+  {
+    "number": 16,
+    "decision": "西の校正板で中の跳弾型を崩すか、南東の開口から側道の高速直射型を先に止めるか選ぶ。",
+    "aiSeed": 849,
+    "fixed": {"stage": "calibration-bays", "roster": "garrison", "deployment": "posts"},
+    "stages": ["calibration-bays"],
+    "draw": {"stage": "fixed", "roster": "fixed", "deployment": "fixed"}
+  },
+  {
+    "number": 17,
+    "decision": "左右の鋼板から中継区画へ届く予告を読み、一方を先に止めるか一発を待って反対の車路へ抜ける。",
+    "aiSeed": 872,
+    "fixed": {"stage": "rebound-gallery", "roster": "garrison", "deployment": "posts"},
+    "stages": ["rebound-gallery"],
+    "draw": {"stage": "fixed", "roster": "random", "deployment": "fixed"}
+  },
+  {
+    "number": 18,
+    "decision": "正面の高速弾を迎撃して横断するか、西側の連射を遮断壁の裏でやり過ごすか選ぶ。",
+    "aiSeed": 895,
+    "fixed": {"stage": "crossing-trial", "roster": "garrison", "deployment": "posts"},
+    "stages": ["crossing-trial"],
+    "draw": {"stage": "fixed", "roster": "fixed", "deployment": "fixed"}
+  },
+  {
+    "number": 19,
+    "decision": "西の貨物口で退路を短くするか、東の点検窓を開けて見張りとの射線を通すか選ぶ。",
+    "aiSeed": 918,
+    "fixed": {"stage": "freight-locks", "roster": "garrison", "deployment": "posts"},
+    "stages": ["freight-locks"],
+    "draw": {"stage": "fixed", "roster": "fixed", "deployment": "fixed"}
+  },
+  {
+    "number": 20,
+    "decision": "追ってくる車両と仕切り越しの跳弾を分けて見て、連絡路を渡るか遮蔽物で一発待つかを決める。",
+    "aiSeed": 941,
+    "fixed": {"stage": "switchyard-citadel", "roster": "garrison", "deployment": "posts"},
+    "stages": ["switchyard-citadel"],
+    "draw": {"stage": "fixed", "roster": "fixed", "deployment": "fixed"}
   }
 ]

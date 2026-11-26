@@ -1392,7 +1392,7 @@ test('both enemies can warn independently and defeat clears both warnings before
   deepEqual(game, createGame(undefined, missionTwo))
 })
 
-test('victories advance through fifteen missions with the same loadout and resolved generated stages', () => {
+test('victories advance through twenty fixed missions with the same loadout', () => {
   const loadout = { vehicle: 'heavy', paint: 'slate', hullPart: 'armor', auxiliary: 'smoke' } as const
   const start = campaignSortie(getCampaignEntry(1)!, 528).mission
   const first = directGame(createGame(loadout, start, 528))
@@ -1433,8 +1433,10 @@ test('victories advance through fifteen missions with the same loadout and resol
     [9, 'generated-escape', 36], [10, 'generated-overlap', 42],
     [11, 'generated-plaza', 36], [12, 'generated-circuit', 42], [13, 'generated-partitions', 36],
     [14, 'generated-pocket', 42], [15, 'generated-junction', 36],
+    [16, undefined, 37], [17, undefined, 42], [18, undefined, 36],
+    [19, undefined, 42], [20, undefined, 37],
   ] as const
-  const counts = [5, 6, 7, 8, 9, 10, 10, 8, 9, 9, 4, 11]
+  const counts = [5, 6, 7, 8, 9, 10, 10, 8, 9, 9, 4, 11, 5, 5, 6, 7, 6]
   for (const [number, id, seed] of entries) {
     for (const enemy of current.enemies) damageTank(current, enemy, enemy.hp)
     equal(current.outcome, 'won')

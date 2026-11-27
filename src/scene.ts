@@ -670,14 +670,17 @@ export function createScene(viewport: HTMLElement, preview: HTMLElement, camera:
       const { enemy, warningBuffer, warning, warningFlare, reflectionPoint, incoming } = enemyViews.get(state.id)!
       positionTank(enemy, state, hullPose(state, fraction))
       reactToHit(enemy, state.id, dt)
-      warningFlare.visible = !!state.warningPoint || state.maneuver.layerLeft > 0
+      const burstCue = state.maneuver.burst && state.warningImminent
+      warningFlare.visible = !!state.warningPoint || state.maneuver.layerLeft > 0 || !!burstCue
       const bank = state.warningPath
       warning.visible = !!bank
       reflectionPoint.visible = incoming.visible = false
       if (!warningFlare.visible) continue
       const progress = state.maneuver.layerLeft > 0
         ? 1 - state.maneuver.layerLeft / config.enemy.maneuvers.layer.deployTime
-        : 1 - state.warningLeft / (bank ? config.enemy.bankWarningTime : config.enemy.warningTime)
+        : burstCue
+          ? 1 - state.reloadLeft / config.enemy.warningLeadTime
+          : 1 - state.warningLeft / (bank ? config.enemy.bankWarningTime : config.enemy.warningTime)
       warningFlare.scale.setScalar(0.65 + progress * 1.3)
       if (!bank) continue
       writePoint(warningBuffer.position, 0, bank.start)

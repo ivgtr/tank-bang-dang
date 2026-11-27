@@ -1,0 +1,54 @@
+{
+  "id": "wall-collapse",
+  "macros": {
+    "space": "dry",
+    "wetness": 0
+  },
+  "layers": [
+    {
+      "id": "concrete-parking-curb-progressive-collapse",
+      "durationSec": 0.68,
+      "macros": {
+        "speed": 1.65
+      },
+      "envelope": [
+        [
+          0,
+          1
+        ],
+        [
+          0.3,
+          0.9
+        ],
+        [
+          0.68,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "concrete-parking-curb-debris-shifted-under-load",
+      "offsetSec": 0.125,
+      "durationSec": 0.46,
+      "gain": 0.65,
+      "macros": {
+        "speed": 1.4,
+        "pitchShift": -2
+      },
+      "envelope": [
+        [
+          0,
+          1
+        ],
+        [
+          0.28,
+          0.75
+        ],
+        [
+          0.46,
+          0
+        ]
+      ]
+    }
+  ]
+}

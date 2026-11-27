@@ -6,7 +6,7 @@ import type { StageDefinition } from './config.ts'
 import { moveTank, reflectsShells, vehicleId, wallBounds, wallImpact } from './course.ts'
 import type { WallImpact } from './course.ts'
 import { absorbFrontalHit, smokeBlocksSight } from './equipment.ts'
-import type { EnemyId, EnemyState, GameState, Point3, TankId, TankState } from './game.ts'
+import type { EnemyId, EnemyState, GameState, Point, Point3, TankId, TankState } from './game.ts'
 import { vehicleImpact } from './target.ts'
 import { mainGun, vehicles } from './vehicles.ts'
 import type { VehicleId } from './vehicles.ts'
@@ -51,6 +51,7 @@ export interface Shell extends Point3 {
   speed: number
   reflectionsLeft: number
   bends: Point3[]
+  reportedPass?: true
 }
 
 export interface Hit extends Point3 {
@@ -58,6 +59,7 @@ export interface Hit extends Point3 {
   enemyId?: EnemyId
   owner: TankId
   source?: 'mine' | 'self'
+  collapsedWalls?: readonly Point[]
   intercepted?: { shellId: number; legIndex: number; owner: TankId }
   destroyed: boolean
   shellId: number
@@ -66,10 +68,19 @@ export interface Hit extends Point3 {
 
 const surfaceOffset = 0.0001
 
+export type FinalWarning = (enemy: EnemyState, bank: boolean, followUp: boolean) => void
+
+export function cueBeforeShot(enemy: EnemyState, remaining: number, notify?: FinalWarning) {
+  if (enemy.warningImminent || remaining > config.enemy.warningLeadTime) return
+  enemy.warningImminent = true
+  notify?.(enemy, enemy.warningPath !== null, enemy.maneuver.burst !== null)
+}
+
 export function clearWarning(enemy: EnemyState) {
   enemy.warningPoint = null
   enemy.warningPath = null
   enemy.warningLeft = 0
+  enemy.warningImminent = false
 }
 
 export function tickReload(tank: TankState, dt: number) {

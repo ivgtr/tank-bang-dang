@@ -1,4 +1,5 @@
 import { stepShells } from './projectiles.ts'
+import type { ShellPassListener } from './projectiles.ts'
 import { createManeuver } from './enemy-roles.ts'
 import type { EnemyManeuver } from './enemy-roles.ts'
 import { stepMines } from './mines.ts'
@@ -57,6 +58,7 @@ export interface EnemyState extends TankState {
   scanHoldUntil: number
   returnPoint: Point | null
   warningLeft: number
+  warningImminent: boolean
   warningPoint: Point3 | null
   warningPath: ShotPath | null
 }
@@ -112,7 +114,8 @@ export function createGame(selection: LoadoutSelection = defaultLoadout, mission
         ...spawnTank(deployment.spawn, mission.enemyMaxHp ?? config.enemy.maxHp), id, kind: deployment.kind, deployment,
         maneuver: createManeuver(),
         patrol: deployment.kind === 'patrol' ? createPatrol(mission.stage, deployment, mission.aiSeed ?? seed) : null,
-        scanPhase: 0, scanHoldUntil: 0, returnPoint: null, warningLeft: 0, warningPoint: null, warningPath: null,
+        scanPhase: 0, scanHoldUntil: 0, returnPoint: null,
+        warningLeft: 0, warningImminent: false, warningPoint: null, warningPath: null,
       }
     }),
     shells: [],
@@ -142,13 +145,31 @@ const enemyActions: EnemyActions = {
   visibleTarget: visiblePlayer,
 }
 
+interface CombatAudio {
+  enemyShot?: (origin: Point3) => void
+  shellPass?: ShellPassListener
+  warnBeforeShot?: EnemyActions['warnBeforeShot']
+}
+
 export function advance(game: GameState, controls: Controls, dt: number, onWarning?: EnemyActions['warn'],
-  beforeLastStep?: (game: GameState) => void): Hit[] {
+  beforeLastStep?: (game: GameState) => void, audio?: CombatAudio): Hit[] {
   const hits: Hit[] = []
   if (dt <= 0 || game.outcome !== 'playing') return hits
   const steps = Math.max(1, Math.ceil(dt / simulationStep - 1e-9))
   const step = dt / steps
-  const actions = onWarning ? { ...enemyActions, warn: onWarning } : enemyActions
+  const onEnemyShot = audio?.enemyShot
+  const warnBeforeShot = audio?.warnBeforeShot
+  const actions = onWarning || onEnemyShot || warnBeforeShot
+    ? { ...enemyActions, warn: onWarning, warnBeforeShot }
+    : enemyActions
+  if (onEnemyShot) {
+    actions.shoot = (...args) => {
+      if (!fireWeapon(...args)) return false
+      const shell = args[0].shells.at(-1)
+      if (shell) onEnemyShot(shell.start)
+      return true
+    }
+  }
   for (let index = 0; index < steps && game.outcome === 'playing'; index++) {
     if (index === steps - 1) beforeLastStep?.(game)
     const { player } = game
@@ -167,7 +188,7 @@ export function advance(game: GameState, controls: Controls, dt: number, onWarni
     const before = game.stage
     stepMines(game, step, hits)
 
-    game.shells = stepShells(game, step, hits)
+    game.shells = stepShells(game, step, hits, game.shells, audio?.shellPass)
     if (before !== game.stage) {
       for (const enemy of game.enemies) {
         if (enemy.warningPath && enemy.warningPoint) {

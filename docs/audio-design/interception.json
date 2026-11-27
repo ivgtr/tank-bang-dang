@@ -1,0 +1,68 @@
+{
+  "id": "interception",
+  "macros": {
+    "space": "dry",
+    "wetness": 0
+  },
+  "layers": [
+    {
+      "id": "shell-casing-drop",
+      "durationSec": 0.026,
+      "gain": 0.66,
+      "macros": {
+        "pitchShift": -2,
+        "punch": 0.65
+      }
+    },
+    {
+      "id": "steel-parry-and-release",
+      "offsetSec": 0.036,
+      "durationSec": 0.243,
+      "gain": 0.8,
+      "macros": { "pitchShift": 8 },
+      "envelope": [
+        [
+          0,
+          0.85
+        ],
+        [
+          0.018,
+          1
+        ],
+        [
+          0.16,
+          0.5
+        ],
+        [
+          0.243,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "arcade-ricochet-on-hanging-steel-panel",
+      "offsetSec": 0.048,
+      "durationSec": 0.3,
+      "gain": 0.52,
+      "macros": { "pitchShift": 5 },
+      "envelope": [
+        [
+          0,
+          0.7
+        ],
+        [
+          0.025,
+          1
+        ],
+        [
+          0.14,
+          0.62
+        ],
+        [
+          0.3,
+          0
+        ]
+      ]
+    }
+  ]
+}

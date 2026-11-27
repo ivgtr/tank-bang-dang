@@ -34,16 +34,22 @@ export function detonateMine(game: GameState, mine: Mine, hits: Hit[], shellId =
   }
 
   const settings = config.equipment.mine
+  const collapsedWalls: Point[] = []
   const walls = game.stage.walls.filter((wall) => {
     if (wall.material === 'reflective') return true
     const { min, max } = wallBounds(wall)
-    return Math.hypot(mine.x - Math.max(min.x, Math.min(max.x, mine.x)),
-      mine.z - Math.max(min.z, Math.min(max.z, mine.z))) > settings.blastRadius
+    if (Math.hypot(mine.x - Math.max(min.x, Math.min(max.x, mine.x)),
+      mine.z - Math.max(min.z, Math.min(max.z, mine.z))) > settings.blastRadius) return true
+    collapsedWalls.push({ x: wall.x, z: wall.z })
+    return false
   })
   if (walls.length !== game.stage.walls.length) game.stage = { ...game.stage, walls }
 
   const center = { x: mine.x, z: mine.z, y: 0.3 }
-  hits.push({ ...center, contact: 'mine', owner: mine.owner, source: 'mine', destroyed: false, shellId, legIndex: 0 })
+  hits.push({
+    ...center, contact: 'mine', owner: mine.owner, source: 'mine', destroyed: false, shellId, legIndex: 0,
+    ...(collapsedWalls.length > 0 ? { collapsedWalls } : {}),
+  })
   const targets: (GameState['player'] | EnemyState)[] = mine.owner === 'player' ? game.enemies : [game.player]
   for (const tank of targets) {
     if (tank.hp <= 0 || Math.hypot(tank.x - mine.x, tank.z - mine.z) > settings.blastRadius ||

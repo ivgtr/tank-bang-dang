@@ -1,0 +1,60 @@
+{
+  "id": "shell-pass",
+  "macros": {
+    "space": "dry",
+    "wetness": 0
+  },
+  "layers": [
+    {
+      "id": "knife-pass-by-the-sleeve",
+      "fromMarker": "pass",
+      "durationSec": 0.128,
+      "gain": 1,
+      "macros": {
+        "speed": 1.55,
+        "pitchShift": 4
+      },
+      "envelope": [
+        [
+          0,
+          0.65
+        ],
+        [
+          0.012,
+          1
+        ],
+        [
+          0.073,
+          0.55
+        ],
+        [
+          0.128,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "arcade-tracer-whiz-camera-pass-and-tail",
+      "durationSec": 0.18,
+      "gain": 0.38,
+      "macros": {
+        "speed": 2,
+        "pitchShift": 2
+      },
+      "envelope": [
+        [
+          0,
+          0.65
+        ],
+        [
+          0.025,
+          1
+        ],
+        [
+          0.18,
+          0
+        ]
+      ]
+    }
+  ]
+}

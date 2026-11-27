@@ -4,13 +4,13 @@ import { expansionPractice } from './encounters.ts'
 import { createSoundEffects } from './audio.ts'
 import { bankWindowMission, bankWindowSeed } from './bank-window.ts'
 import { createChaseCamera } from './camera.ts'
+import { createThreatIndicators } from './threat-indicators.ts'
 import { config } from './config.ts'
 import { campaign } from './campaign.ts'
 import type { CampaignEntry } from './campaign.ts'
 import type { MissionDefinition } from './config.ts'
 import { reflectsShells } from './course.ts'
 import { advance, aimTurret, createGame, fire, followingMission, nextMission, planShot, retry, simulationStep, useAuxiliary } from './game.ts'
-import type { EnemyState } from './game.ts'
 import type { GarageStation } from './garage-camera.ts'
 import { createScene } from './scene.ts'
 import { campaignConcept, compareBankExit, generatedConcepts, pursuitComparison, resolveMission } from './stage-concepts.ts'
@@ -74,9 +74,11 @@ function start() {
   const controls = document.querySelector<HTMLTemplateElement>('#controls-template')!
   for (const host of document.querySelectorAll('[data-controls]')) host.append(controls.content.cloneNode(true))
 
+  const params = new URLSearchParams(window.location.search)
   const chase = createChaseCamera()
-  const sound = createSoundEffects()
-  const playWarning = (enemy: EnemyState, bank: boolean) => sound.warning(enemy.kind, bank, enemy.deployment.kind === 'patrol' ? enemy.deployment.role : undefined)
+  const threats = createThreatIndicators(document.querySelector<HTMLElement>('#threat-indicators')!, chase.camera)
+  const sound = createSoundEffects(params.get('audio') === 'classic')
+  const playWarning = sound.warning
   let view: ReturnType<typeof createScene>
   try {
     view = createScene(viewport, preview, chase.camera, sortieMap)
@@ -87,7 +89,6 @@ function start() {
     return
   }
 
-  const params = new URLSearchParams(window.location.search)
   const practice = params.get('practice')
   const practiceNumber = /^mission-(\d+)$/.exec(practice ?? '')?.[1]
   const practiceEntry = config.generatedMissions.find(({ number }) => number === Number(practiceNumber))
@@ -122,7 +123,7 @@ function start() {
   let liveSortie: SortieRequest | undefined
   let canRedraw = false
   const drawButtons = document.querySelectorAll<HTMLButtonElement>('.draw-again')
-  const sortieMenu = createSortieMenu(params, syncSortieMenu, () => sound.ui('select'))
+  const sortieMenu = createSortieMenu(params, syncSortieMenu, sound.ui)
   const draft = { ...defaultLoadout }
   let station: GarageStation = 'hull'
   const keys = new Set<string>()
@@ -131,6 +132,7 @@ function start() {
   let pointer: { x: number; y: number } | null = null
   let edgeTurn = 0
   let captureAttempt = 0
+  let captureIsResume = false
   let resultDelay = 0
   let timeRemainder = 0
   let fallbackNoticeUntil = 0
@@ -159,7 +161,7 @@ function start() {
       for (const item of stations) item.setAttribute('aria-pressed', String(item === button))
       for (const group of equipmentOptions) group.hidden = group.dataset.options !== station
       showPreview(draft, 'garage')
-      sound.ui('select')
+      sound.ui('confirm')
     })
 
   }
@@ -203,7 +205,7 @@ function start() {
     input.checked = checked
     input.addEventListener('change', () => {
       onSelect()
-      sound.ui('select')
+      sound.ui('equip')
     })
     label.append(input)
     return label
@@ -290,10 +292,15 @@ function start() {
 
   function setInputMode(mode: InputMode) {
     clearInput()
+    sound.motion(0)
     timeRemainder = 0
     view.captureHulls(game)
     inputMode = mode
     syncInputUi()
+    if (mode !== 'requesting') {
+      if (captureIsResume && (mode === 'locked' || mode === 'free')) sound.ui('confirm')
+      captureIsResume = false
+    }
   }
 
   function pauseInput() {
@@ -315,8 +322,9 @@ function start() {
     arena.focus({ preventScroll: true })
   }
 
-  function requestCapture() {
+  function requestCapture(resuming = false) {
     if (!isPlaying() || inputMode === 'requesting' || isCaptured()) return
+    captureIsResume = resuming
     setInputMode('requesting')
     const attempt = ++captureAttempt
     delete viewport.dataset.pointerLockError
@@ -354,7 +362,7 @@ function start() {
       const destination = next === 0 ? activeStation : next === 1 ? options.find((option) => option.checked) ?? options[0] : actions[0]
       if (menuItem(destination) && destination !== document.activeElement) {
         destination.focus({ preventScroll: true })
-        sound.ui('select')
+        sound.ui('focus')
       }
       return true
     }
@@ -364,7 +372,7 @@ function start() {
     const target = moveMenuFocus(rows[Math.max(0, row)], horizontal)
     if (target) {
       if (row <= 1) target.click()
-      if (row > 1) sound.ui('select')
+      else sound.ui('focus')
     }
     return true
   }
@@ -380,7 +388,7 @@ function start() {
     if (action === 'back') {
       if (scope === 'garage') leaveGarage()
       else if (scope === 'sortie') closeSortie()
-      else if (scope === 'pause') requestCapture()
+      else if (scope === 'pause') requestCapture(true)
       else return false
       return true
     }
@@ -394,7 +402,7 @@ function start() {
       }
       const step = verticalStep(action)
       if (!step) return false
-      if (moveMenuFocus(titleCommands, step)) sound.ui('select')
+      if (moveMenuFocus(titleCommands, step)) sound.ui('focus')
       return true
     }
 
@@ -406,7 +414,7 @@ function start() {
     }
     const step = horizontalStep(action) || verticalStep(action)
     if (!step) return false
-    if (moveMenuFocus(commands, step)) sound.ui('select')
+    if (moveMenuFocus(commands, step)) sound.ui('focus')
     return true
   }
 
@@ -511,7 +519,7 @@ function start() {
       sound.shot()
     }
   })
-  resumeButton.addEventListener('click', requestCapture)
+  resumeButton.addEventListener('click', () => requestCapture(true))
 
   function resetBattle() {
     timeRemainder = 0
@@ -599,7 +607,7 @@ function start() {
     sortieMenu.setScreen(undefined)
     showFrontScreen()
     changeScene()
-    sound.ui('select')
+    sound.ui('back')
     source.focus({ preventScroll: true })
   }
 
@@ -610,7 +618,7 @@ function start() {
     garage.dataset.screen = 'garage'
     showPreview(draft, 'garage')
     changeScene()
-    sound.ui('select')
+    sound.ui('confirm')
     garageTitle.focus({ preventScroll: true })
   }
 
@@ -618,6 +626,7 @@ function start() {
     showFrontScreen()
     changeScene()
     const source = sortieMenu.screen ? sortieGarage : garageOpen
+    sound.ui('back')
     source.focus({ preventScroll: true })
   }
 
@@ -633,6 +642,7 @@ function start() {
     syncMissionLabel()
     showFrontScreen(true)
     changeScene()
+    sound.ui('back')
   }
 
   function launch(mission: MissionDefinition, loadout: Loadout, seed: number) {
@@ -715,14 +725,14 @@ function start() {
     const close = !sortieFocus.hasAttribute('data-close')
     updateSortieFocus(close)
     view.focusSortie(close)
-    sound.ui('select')
+    sound.ui(close ? 'confirm' : 'back')
   })
   sortieDeploy.addEventListener('click', () => deployFromTitle(defaultLoadout))
   function openSortie(screen: SortieScreen) {
     sortieMenu.setScreen(screen)
     showFrontScreen(true)
     changeScene()
-    sound.ui('select')
+    sound.ui('confirm')
   }
   sortieOpen.addEventListener('click', () => openSortie('official'))
   customOpen.addEventListener('click', () => openSortie('custom'))
@@ -759,7 +769,7 @@ function start() {
     const action = pad.poll(controller ?? undefined, active ? scope ?? 'driving' : undefined, now)
     if (!action) return
     if (action === 'pause') {
-      if (scope === 'pause') requestCapture()
+      if (scope === 'pause') requestCapture(true)
       else if (!scope && isPlaying()) pauseInput()
     } else if (scope) {
       menuCursor.focus(true, action === 'confirm')
@@ -785,13 +795,24 @@ function start() {
     const ticks = Math.floor((timeRemainder + 1e-9) / simulationStep)
     const simulated = ticks * simulationStep
     timeRemainder = Math.max(0, timeRemainder - simulated)
-    const hits = advance(game, {
-      throttle: Number(keys.has('KeyW')) - Number(keys.has('KeyS')),
-      turn: Number(keys.has('KeyA')) - Number(keys.has('KeyD')),
-    }, simulated, playWarning, view.captureHulls)
+    const throttle = Number(keys.has('KeyW')) - Number(keys.has('KeyS'))
+    const turn = Number(keys.has('KeyA')) - Number(keys.has('KeyD'))
+    const { x, z, heading, reloadLeft, hp } = game.player
+    const camera = chase.camera
+    sound.listen(camera.position, camera.matrixWorld.elements[0], camera.matrixWorld.elements[2])
+    const hits = advance(game, { throttle, turn }, simulated, playWarning, view.captureHulls, sound.combat)
+    if (simulated > 0) {
+      const linear = throttle ? Math.hypot(game.player.x - x, game.player.z - z) / simulated : 0
+      const turning = Math.abs(game.player.heading - heading) / simulated
+      sound.motion(Math.min(1, linear / vehicles.light.speed + turning / 5))
+    }
     for (const hit of hits) {
       view.showHit(hit)
       sound.impact(hit)
+    }
+    if (game.outcome === 'playing') {
+      if (reloadLeft > 0 && game.player.reloadLeft === 0) sound.reloadReady()
+      if (hp > 1 && game.player.hp === 1) sound.criticalHull()
     }
     if (hits.length > 0 && game.outcome !== 'playing') {
       pauseInput()
@@ -827,6 +848,7 @@ function start() {
       }
     }
 
+    threats.update(game, inputEnabled())
     view.draw(game, step, fraction)
   }
 

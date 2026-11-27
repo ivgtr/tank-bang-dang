@@ -1,0 +1,17 @@
+{
+  "id": "warning-bank",
+  "macros": {
+    "space": "dry",
+    "wetness": 0,
+    "grit": 0.16
+  },
+  "layers": [
+    {
+      "id": "radar-hard-lock-warning-dry-double-burst",
+      "durationSec": 0.054,
+      "macros": {
+        "pitchShift": -1
+      }
+    }
+  ]
+}

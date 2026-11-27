@@ -1,0 +1,17 @@
+{
+  "id": "warning-final",
+  "macros": {
+    "space": "dry",
+    "wetness": 0,
+    "grit": 0.16
+  },
+  "layers": [
+    {
+      "id": "radar-hard-lock-warning-dry-double-burst",
+      "durationSec": 0.078,
+      "macros": {
+        "pitchShift": 4
+      }
+    }
+  ]
+}

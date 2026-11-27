@@ -10,7 +10,7 @@ import { config } from './config.ts'
 import type { MissionDefinition, StageWall } from './config.ts'
 import { drivePathClear, findDrivePath, overlapsWall, wallImpact } from './course.ts'
 import { advance, createGame, fire, nextMission, planShot, retry, traceAim, useAuxiliary } from './game.ts'
-import type { GameState, Point3, TankId } from './game.ts'
+import type { EnemyState, GameState, Point3, TankId } from './game.ts'
 import { assignRole, expansionPractice } from './encounters.ts'
 import { createGarageCamera } from './garage-camera.ts'
 import { campaignConcept, compareBankExit, generatedConcepts, pursuitComparison, resolveMission } from './stage-concepts.ts'
@@ -311,6 +311,66 @@ test('the sentry gives a full warning before a direct shot and obeys its firing 
   equal(game.nextShellId, issued + 1)
   equal(game.enemies[0].x, sentry.spawn.x)
   equal(game.enemies[0].z, sentry.spawn.z)
+})
+
+test('a sentry sounds its second warning once shortly before firing and retries clear it', () => {
+  const game = createGame(undefined, missionOne)
+  const cues: { name: string; time: number }[] = []
+  const mark = (name: string) => cues.push({ name, time: game.elapsed })
+  const audio = {
+    warnBeforeShot: (_enemy: EnemyState, bank: boolean, followUp: boolean) => {
+      equal(bank, false)
+      equal(followUp, false)
+      mark('imminent')
+    },
+    enemyShot: () => mark('shot'),
+  }
+  function openFiringLine() {
+    Object.assign(game.player, leftFlank)
+    const [enemy] = game.enemies
+    const target = visiblePlayer(game, enemy)
+    ok(target)
+    aimGun(game, enemy, target)
+  }
+  const step = (dt: number) => advance(game, idle, dt, () => mark('start'), undefined, audio)
+  openFiringLine()
+  step(0.36)
+  deepEqual(cues.map(({ name }) => name), ['start'])
+  equal(game.enemies[0].warningImminent, false)
+  step(0.41)
+  deepEqual(cues.map(({ name }) => name), ['start', 'imminent', 'shot'])
+  ok(Math.abs(cues[2].time - cues[1].time - config.enemy.warningLeadTime) < 1 / 120)
+  equal(game.enemies[0].warningImminent, false)
+
+  retry(game)
+  openFiringLine()
+  step(0.36)
+  damageTank(game, game.enemies[0], config.enemy.maxHp)
+  step(1)
+  deepEqual(cues.map(({ name }) => name), ['start', 'imminent', 'shot', 'start'])
+  equal(game.enemies[0].warningImminent, false)
+})
+
+test('a rush sounds one final warning per shot without changing its burst interval', () => {
+  const drill = projectilePractice('intercept-burst')!
+  const game = createGame(undefined, { ...drill, playerSpawn: { x: 0, z: 10.5, heading: 0 } })
+  const cues: { name: string; time: number }[] = []
+  const mark = (name: string) => cues.push({ name, time: game.elapsed })
+  const audio = {
+    warnBeforeShot: (_enemy: EnemyState, bank: boolean, followUp: boolean) => {
+      equal(bank, false)
+      mark(followUp ? 'follow-up' : 'imminent')
+    },
+    enemyShot: () => mark('shot'),
+  }
+  for (let frame = 0; frame < 80 && game.nextShellId < 3; frame++) {
+    advance(game, idle, 1 / 30, () => mark('start'), undefined, audio)
+  }
+  deepEqual(cues.map(({ name }) => name), ['start', 'imminent', 'shot', 'follow-up', 'shot', 'follow-up', 'shot'])
+  for (const shot of [2, 4, 6]) {
+    ok(Math.abs(cues[shot].time - cues[shot - 1].time - config.enemy.warningLeadTime) < 1 / 120)
+    if (shot > 2) ok(Math.abs(cues[shot].time - cues[shot - 2].time - config.enemy.maneuvers.rush.burstInterval) < 1 / 120)
+  }
 })
 
 test('the mission one sandbag tip clears the shoulder view when the sentry has a firing line', () => {
@@ -1803,11 +1863,19 @@ test('the patrol repositions to bank behind cover, with one warning and a dodgea
     const game = createGame({ vehicle: 'medium', paint: 'slate' }, mission, 8)
     const [enemy] = game.enemies
     const cues: boolean[] = []
+    const finalBanks: number[] = []
+    const shots: number[] = []
+    const audio = {
+      warnBeforeShot: (_enemy: EnemyState, bank: boolean) => {
+        if (bank) finalBanks.push(game.elapsed)
+      },
+      enemyShot: () => shots.push(game.elapsed),
+    }
     const step = (dt: number, throttle = 0, turn = 0) =>
       advance(game, { throttle, turn }, dt, (source, bank) => {
         equal(source, enemy)
         cues.push(bank)
-      })
+      }, undefined, audio)
     step(1.5)
     deepEqual(cues, [false])
     step(Math.PI / 2 / vehicles.medium.turnSpeed, 0, -1)
@@ -1823,11 +1891,14 @@ test('the patrol repositions to bank behind cover, with one warning and a dodgea
     const z = enemy.z
     const before = game.player.hp
     equal(step(0.9, dodge ? -1 : 0).length, 0)
+    deepEqual(finalBanks, [])
     deepEqual({ x: enemy.x, z: enemy.z }, { x, z })
     equal(enemy.warningPath, path)
     const hits = step(2)
     deepEqual(hits.map((hit) => hit.contact), dodge ? ['bounce'] : ['bounce', 'player'])
     equal(game.player.hp, before - Number(!dodge))
+    equal(finalBanks.length, 1)
+    ok(Math.abs(shots.at(-1)! - finalBanks[0] - config.enemy.warningLeadTime) < 1 / 120)
     deepEqual(cues, [false, true])
   }
 })
@@ -1969,7 +2040,9 @@ test('shot-controlled mine opens a wall for sight and heavy driving, leaves stee
   equal(aim.contact, 'mine')
   equal(planShot(game, aim)?.legs[0].contact, 'mine')
   equal(fire(game, aim), true)
-  ok(advance(game, idle, 0.4).some((hit) => hit.contact === 'mine' && hit.owner === 'player'))
+  const blast = advance(game, idle, 0.4).find((hit) => hit.contact === 'mine' && hit.owner === 'player')
+  ok(blast)
+  deepEqual(blast.collapsedWalls, [{ x: walls[0].x, z: walls[0].z }])
   deepEqual(game.stage.walls, walls.slice(1))
   equal(stage.walls.length, 3)
   ok(visiblePlayer(game, guard))
@@ -1993,7 +2066,9 @@ test('enemy mine gives a fuse warning, breaks the same kind of walls and can be 
   ok(warning.some((hit) => hit.contact === 'mine-warning' && hit.owner === 0))
   equal(game.stage, mission.stage)
   const blast = advance(game, { throttle: -1, turn: 0 }, 1.1)
-  ok(blast.some((hit) => hit.contact === 'mine' && hit.owner === 0))
+  const detonation = blast.find((hit) => hit.contact === 'mine' && hit.owner === 0)
+  ok(detonation)
+  deepEqual(detonation.collapsedWalls, [{ x: mission.stage.walls[0].x, z: mission.stage.walls[0].z }])
   equal(game.player.hp, config.player.maxHp)
   equal(game.stage.walls.length, 1)
   equal(game.stage.walls[0].material, 'reflective')
@@ -2106,6 +2181,52 @@ function projectileFixture(walls: StageWall[] = []) {
 function round(id: number, owner: TankId, x: number, z: number, direction: Point3, speed: number, y = 1): Shell {
   return { id, owner, x, z, y, start: { x, z, y }, direction, speed, age: 0, bends: [], reflectionsLeft: 0 }
 }
+
+test('a close, fast round reports its pass at the closest travelled point across updates', () => {
+  for (const steps of [[0.25], [0.075, 0.05, 0.125]]) {
+    const game = projectileFixture()
+    Object.assign(game.player, { x: 0, z: 0 })
+    game.shells = [round(0, 0, -5, 2.15, { x: 1, y: 0, z: 0 }, 40, 1.12)]
+    const hits: ReturnType<typeof advance> = []
+    const passes: Point3[] = []
+    for (const dt of steps) game.shells = stepShells(game, dt, hits, game.shells, (point) => passes.push(point))
+    deepEqual(passes, [{ x: 0, y: 1.12, z: 2.15 }])
+    deepEqual(hits, [])
+  }
+})
+
+test('pass cues exclude distant rounds, hits, slow rounds, outgoing self-fire and blocked flight', () => {
+  for (const scenario of ['distant', 'hit', 'slow', 'own', 'wall', 'shielded', 'clash'] as const) {
+    const wall = { x: -2, z: 2.15, width: 0.25, depth: 2, height: 2.5, material: 'breakable' } as const
+    const shield = { ...wall, x: 0, z: 1.5, width: 7, depth: 0.25 }
+    const game = projectileFixture(scenario === 'wall' ? [wall] : scenario === 'shielded' ? [shield] : [])
+    Object.assign(game.player, { x: 0, z: 0 })
+    const z = scenario === 'hit' ? 0 : scenario === 'distant' ? 3.5 : 2.15
+    const owner = scenario === 'own' ? 'player' : 0
+    game.shells = [round(0, owner, -5, z, { x: 1, y: 0, z: 0 }, scenario === 'slow' ? 25 : 40, 1.12)]
+    if (scenario === 'clash') game.shells.push(round(1, 'player', 1, z, { x: -1, y: 0, z: 0 }, 44, 1.12))
+    const hits: ReturnType<typeof advance> = []
+    const passes: Point3[] = []
+    stepShells(game, 0.25, hits, game.shells, (point) => passes.push(point))
+    deepEqual(passes, [], scenario)
+    if (scenario === 'hit') equal(hits[0]?.contact, 'player')
+    if (scenario === 'wall') equal(hits[0]?.contact, 'wall')
+    if (scenario === 'clash') equal(hits[0]?.contact, 'interception')
+  }
+})
+
+test('a fast self-fired round can report a pass after it really reflects', () => {
+  const plate = { x: -3, z: 2.15, width: 0.25, depth: 2, height: 2.5, material: 'reflective' } as const
+  const game = projectileFixture([plate])
+  Object.assign(game.player, { x: 0, z: 0 })
+  const shell = round(0, 'player', -1, 2.15, { x: -1, y: 0, z: 0 }, 44, 1.12)
+  shell.reflectionsLeft = 1
+  const hits: ReturnType<typeof advance> = []
+  const passes: Point3[] = []
+  stepShells(game, 0.22, hits, [shell], (point) => passes.push(point))
+  deepEqual(hits.map(({ contact }) => contact), ['bounce'])
+  deepEqual(passes, [{ x: 0, y: 1.12, z: 2.15 }])
+})
 
 test('head-on shells cancel at first contact independently of array order and step partition', () => {
   const run = (reverse: boolean, windows: readonly number[]) => {

@@ -3,7 +3,7 @@ import { drivePathClear, findDrivePath, tankBlockers, vehicleId, wallImpact } fr
 import { smokeBlocksSight } from './equipment.ts'
 import type { EnemyActions } from './enemy-ai.ts'
 import type { EnemyState, GameState, Point, Point3 } from './game.ts'
-import { directShotAvailable, rememberPlayer } from './weapons.ts'
+import { cueBeforeShot, directShotAvailable, rememberPlayer } from './weapons.ts'
 import { vehicles } from './vehicles.ts'
 
 export interface EnemyManeuver {
@@ -74,9 +74,11 @@ export function stepSpecialManeuver(game: GameState, enemy: EnemyState, sight: P
   const { deployment, maneuver } = enemy
   if (deployment.kind !== 'patrol' || !deployment.role) return false
   if (maneuver.burst) {
+    cueBeforeShot(enemy, enemy.reloadLeft, actions.warnBeforeShot)
     if (enemy.reloadLeft <= 0) {
       if (!actions.shoot(game, enemy, maneuver.burst.point, 0) || --maneuver.burst.left <= 0) maneuver.burst = null
       else enemy.reloadLeft = config.enemy.maneuvers.rush.burstInterval
+      enemy.warningImminent = false
     }
     return true
   }

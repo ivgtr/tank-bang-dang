@@ -6,8 +6,8 @@ import type { EnemyId, EnemyState, GameState, Point, Point3 } from './game.ts'
 import { chooseTacticalPlan, createTactics, reportSighting } from './tactical-ai.ts'
 import type { Observation, TacticalOrder, TacticsState } from './tactical-ai.ts'
 import { vehicles } from './vehicles.ts'
-import { bankFlightPreview, clearWarning, directShotAvailable, gunAngles, planBankShot, rememberPlayer, tickReload } from './weapons.ts'
-import type { RememberedTarget, ShotPath } from './weapons.ts'
+import { bankFlightPreview, clearWarning, cueBeforeShot, directShotAvailable, gunAngles, planBankShot, rememberPlayer, tickReload } from './weapons.ts'
+import type { FinalWarning, RememberedTarget, ShotPath } from './weapons.ts'
 
 export interface EnemyActions {
   move(game: GameState, enemy: EnemyState, dx: number, dz: number): void
@@ -15,6 +15,7 @@ export interface EnemyActions {
   aim(game: GameState, enemy: EnemyState, point: Point3): void
   shoot(game: GameState, enemy: EnemyState, point: Point3, maxReflections?: number): boolean
   warn?(enemy: EnemyState, bank: boolean): void
+  warnBeforeShot?: FinalWarning
 }
 
 interface PatrolRoute {
@@ -642,6 +643,7 @@ function tryStartShot(game: GameState, enemy: EnemyState, player: Point3 | null,
 
 function startWarning(enemy: EnemyState, point: Point3, actions: EnemyActions, path: ShotPath | null = null) {
   enemy.warningLeft = path ? config.enemy.bankWarningTime : config.enemy.warningTime
+  enemy.warningImminent = false
   enemy.warningPoint = { ...point }
   enemy.warningPath = path
   actions.warn?.(enemy, path !== null)
@@ -657,6 +659,7 @@ function finishWarning(game: GameState, enemy: EnemyState, point: Point3, dt: nu
     }
   }
   enemy.warningLeft = Math.max(0, enemy.warningLeft - dt)
+  cueBeforeShot(enemy, Math.max(enemy.warningLeft, enemy.reloadLeft), actions.warnBeforeShot)
   if (enemy.warningLeft === 0 && enemy.reloadLeft === 0) {
     const role = enemy.deployment.kind === 'patrol' ? enemy.deployment.role : undefined
     const limit = role ? patrolRoles[role].reflections : 0

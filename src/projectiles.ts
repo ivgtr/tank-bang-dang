@@ -1,5 +1,8 @@
 import { config } from './config.ts'
-import type { GameState } from './game.ts'
+import { wallImpact } from './course.ts'
+import type { GameState, Point3 } from './game.ts'
+import { vehicleImpact } from './target.ts'
+import { vehicles } from './vehicles.ts'
 import { sphereEntry } from './sphere-contact.ts'
 import { resolveShellContact, traceShell } from './weapons.ts'
 import type { Aim, Hit, Shell } from './weapons.ts'
@@ -9,6 +12,10 @@ type Event =
   | { kind: 'expiry'; at: number; shell: Shell }
   | { kind: 'clash'; at: number; shell: Shell; other: Shell }
 
+export type ShellPassListener = (position: Point3) => void
+
+const passRange = 2.8
+const passSpeed = 34
 const tolerance = 1e-9
 const priority = { impact: 0, expiry: 1, clash: 2 }
 
@@ -54,7 +61,32 @@ function firstEvent(game: GameState, live: readonly Shell[], dt: number): Event 
   return earliest
 }
 
-export function stepShells(game: GameState, dt: number, hits: Hit[], shells = game.shells): Shell[] {
+function nearPassPoint(game: GameState, shell: Shell, distance: number): Point3 | undefined {
+  if (shell.reportedPass || shell.speed < passSpeed ||
+    (shell.owner === 'player' && (!shell.bends.length || game.mission.projectileRules !== undefined))) return
+  const { player } = game
+  const vehicle = vehicles[game.loadout.vehicle]
+  const listener = { x: player.x, y: vehicle.gun.height, z: player.z }
+  const { x, y, z } = shell.direction
+  const along = (listener.x - shell.x) * x + (listener.y - shell.y) * y + (listener.z - shell.z) * z
+  if (along <= 0 || along > distance) return
+  const point = { x: shell.x + x * along, y: shell.y + y * along, z: shell.z + z * along }
+  if (Math.hypot(point.x - listener.x, point.y - listener.y, point.z - listener.z) > passRange ||
+    wallImpact(game.stage, listener, point)) return
+
+  // A shot on a collision course with the hull should only make the impact sound.
+  const dx = x * vehicle.radius, dy = y * vehicle.radius, dz = z * vehicle.radius
+  if (vehicleImpact(
+    { x: point.x - dx, y: point.y - dy, z: point.z - dz },
+    { x: point.x + dx, y: point.y + dy, z: point.z + dz },
+    player, game.loadout.vehicle,
+  )) return
+
+  return point
+}
+
+export function stepShells(game: GameState, dt: number, hits: Hit[], shells = game.shells,
+  onPass?: ShellPassListener): Shell[] {
   let live = [...shells].sort((a, b) => a.id - b.id)
   let remaining = dt
   while (live.length && game.outcome === 'playing') {
@@ -63,6 +95,14 @@ export function stepShells(game: GameState, dt: number, hits: Hit[], shells = ga
     for (const shell of live) {
       shell.age += traveled
       const distance = shell.speed * traveled
+      if (onPass && distance > 0) {
+        const stopsHere = event?.shell === shell || (event?.kind === 'clash' && event.other === shell)
+        const point = nearPassPoint(game, shell, stopsHere ? distance - tolerance : distance)
+        if (point) {
+          shell.reportedPass = true
+          onPass(point)
+        }
+      }
       shell.x += shell.direction.x * distance
       shell.y += shell.direction.y * distance
       shell.z += shell.direction.z * distance

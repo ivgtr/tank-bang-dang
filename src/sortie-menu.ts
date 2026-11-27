@@ -1,3 +1,4 @@
+import type { MenuCue } from './audio.ts'
 import { campaign } from './campaign.ts'
 import type { CampaignEntry } from './campaign.ts'
 import type { MissionDefinition } from './config.ts'
@@ -23,7 +24,7 @@ interface SortieCondition {
 const fixedCondition: SortieCondition = { mode: 'fixed', seed: '' }
 const seedError = 'シードは0〜4294967295の十進整数で入力してください。'
 
-export function createSortieMenu(params: URLSearchParams, onChange: () => void, playSelection: () => void) {
+export function createSortieMenu(params: URLSearchParams, onChange: () => void, playCue: (cue: MenuCue) => void) {
   const panel = document.querySelector<HTMLElement>('#sortie-settings')!
   const title = panel.querySelector<HTMLElement>('#sortie-title')!
   const stageSwitch = panel.querySelector<HTMLElement>('#sortie-stage-switch')!
@@ -101,6 +102,7 @@ export function createSortieMenu(params: URLSearchParams, onChange: () => void, 
     orders.close()
     modeOpen.focus({ preventScroll: true })
     onChange()
+    playCue('confirm')
   }
 
   function showModePage() {
@@ -131,19 +133,20 @@ export function createSortieMenu(params: URLSearchParams, onChange: () => void, 
       button.textContent = label
       if (value === condition.mode) button.setAttribute('aria-current', 'true')
       button.addEventListener('click', () => {
-        playSelection()
         if (value === 'fixed') chooseCondition(value, condition.seed)
-        else showSeedPage(value, label)
+        else {
+          showSeedPage(value, label)
+          playCue('confirm')
+        }
       })
       return button
     }))
     orders.showModal()
     modeList.querySelector<HTMLButtonElement>('[aria-current="true"]')?.focus({ preventScroll: true })
-    playSelection()
+    playCue('confirm')
   }
 
   function backFromOrders() {
-    playSelection()
     if (pendingMode) {
       const selected = choices.findIndex(({ value }) => value === pendingMode)
       showModePage()
@@ -152,6 +155,7 @@ export function createSortieMenu(params: URLSearchParams, onChange: () => void, 
       orders.close()
       modeOpen.focus({ preventScroll: true })
     }
+    playCue('back')
   }
 
   function refreshStage() {
@@ -206,8 +210,8 @@ export function createSortieMenu(params: URLSearchParams, onChange: () => void, 
     index = target
     condition = { ...condition, mode: 'fixed' }
     refreshStage()
-    playSelection()
     onChange()
+    playCue('focus')
   }
 
   async function load(read: () => Promise<string>) {
@@ -229,6 +233,7 @@ export function createSortieMenu(params: URLSearchParams, onChange: () => void, 
     if (screen === 'custom') {
       refreshStage()
       onChange()
+      if (loaded) playCue('confirm')
     }
   }
 
@@ -244,7 +249,6 @@ export function createSortieMenu(params: URLSearchParams, onChange: () => void, 
   seedPage.addEventListener('submit', (event) => {
     event.preventDefault()
     if (!pendingMode || !validateSeed()) return
-    playSelection()
     chooseCondition(pendingMode, seed.value)
   })
   panel.querySelector('#stage-file-open')!.addEventListener('click', () => {
@@ -277,7 +281,7 @@ export function createSortieMenu(params: URLSearchParams, onChange: () => void, 
       const step = verticalStep(action) || horizontalStep(action)
       if (!step) return false
       const controls = pendingMode ? [seed, apply, orderBack] : [...modeList.querySelectorAll('button'), orderBack]
-      if (moveMenuFocus(controls, step)) playSelection()
+      if (moveMenuFocus(controls, step)) playCue('focus')
       return true
     }
 
@@ -296,7 +300,7 @@ export function createSortieMenu(params: URLSearchParams, onChange: () => void, 
     const fileActions = custom.querySelectorAll<HTMLElement>('button, a[href]')
     const sortieActions = actions.querySelectorAll<HTMLElement>('button')
     const viewControls = panel.querySelectorAll<HTMLElement>('#sortie-focus, #sortie-back')
-    if (moveMenuFocus([...fileActions, ...sortieActions, modeOpen, ...viewControls], step)) playSelection()
+    if (moveMenuFocus([...fileActions, ...sortieActions, modeOpen, ...viewControls], step)) playCue('focus')
     return true
   }
 

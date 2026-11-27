@@ -1,0 +1,22 @@
+{
+  "id": "reload-ready",
+  "macros": { "space": "dry", "wetness": 0 },
+  "layers": [
+    {
+      "id": "heavy-metal-door-slam",
+      "durationSec": 0.158,
+      "gain": 1,
+      "macros": { "pitchShift": -7, "size": 0.7 },
+      "muffle": { "cutoffHz": 780, "envelope": [[0, 1], [0.158, 1]] },
+      "envelope": [[0, 1], [0.106, 0.8], [0.158, 0]]
+    },
+    {
+      "id": "armored-hatch-latch-dogs-engage",
+      "offsetSec": 0.027,
+      "durationSec": 0.09,
+      "gain": 0.38,
+      "macros": { "pitchShift": -5 },
+      "muffle": { "cutoffHz": 2400, "envelope": [[0, 0.68], [0.09, 0.68]] }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "cabin-impact",
+  "macros": {
+    "space": "dry",
+    "wetness": 0
+  },
+  "layers": [
+    {
+      "id": "steel-tunnel-liner-hard-impact-and-scatter",
+      "durationSec": 0.27,
+      "gain": 0.78,
+      "macros": {
+        "pitchShift": -3,
+        "size": 0.68
+      },
+      "muffle": {
+        "cutoffHz": 1550,
+        "envelope": [
+          [
+            0,
+            0.8
+          ],
+          [
+            0.27,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "id": "blast-beneath-a-metal-catwalk",
+      "offsetSec": 0.008,
+      "durationSec": 0.25,
+      "gain": 0.68,
+      "macros": {
+        "size": 0.68
+      },
+      "muffle": {
+        "cutoffHz": 520,
+        "envelope": [
+          [
+            0,
+            1
+          ],
+          [
+            0.25,
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}

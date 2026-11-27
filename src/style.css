@@ -275,6 +275,33 @@ button:disabled { opacity: 0.48; cursor: not-allowed; }
 }
 .reticle.loading::after { width: 3px; height: 3px; border-radius: 50%; background: #ffd097; }
 
+.threat-indicators {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px #16120e);
+}
+.threat-bearing {
+  --mark-color: #f9ca8e;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 7px;
+  transform: translate(-50%, -50%) rotate(var(--bearing)) translateY(calc(-1 * clamp(46px, 10vmin, 67px)));
+  background: var(--mark-color);
+  clip-path: polygon(0 76%, 50% 0, 100% 76%, 87% 100%, 50% 49%, 13% 100%);
+  opacity: 0.82;
+}
+.threat-bearing[data-imminent] {
+  --mark-color: #ff9f64;
+  width: 20px;
+  height: 10px;
+  opacity: 1;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%, 50% 77%);
+}
+
 .overlay {
   display: grid;
   place-items: end start;

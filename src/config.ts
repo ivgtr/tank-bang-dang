@@ -338,6 +338,7 @@ export const config = {
     maxHp: 3,
     warningTime: 0.72,
     bankWarningTime: 1.1,
+    warningLeadTime: 0.16,
     hitCheck: {
       turnDegreesPerSecond: 360,
       holdTime: 1.25,

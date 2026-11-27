@@ -1,0 +1,31 @@
+{
+  "id": "critical-hull",
+  "macros": {
+    "space": "dry",
+    "wetness": 0
+  },
+  "layers": [
+    {
+      "id": "relay-panel-brownout-warning",
+      "durationSec": 0.24,
+      "gain": 1,
+      "macros": {
+        "pitchShift": -2
+      },
+      "envelope": [
+        [
+          0,
+          0.85
+        ],
+        [
+          0.16,
+          1
+        ],
+        [
+          0.24,
+          0
+        ]
+      ]
+    }
+  ]
+}

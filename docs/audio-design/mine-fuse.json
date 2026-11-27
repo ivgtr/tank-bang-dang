@@ -1,0 +1,41 @@
+{
+  "id": "mine-fuse",
+  "macros": {
+    "space": "dry",
+    "wetness": 0
+  },
+  "layers": [
+    {
+      "id": "short-range-proximity-pulse",
+      "durationSec": 0.125,
+      "gain": 0.62,
+      "macros": {
+        "pitchShift": -4
+      }
+    },
+    {
+      "id": "terrain-proximity-warning-rough-buzz",
+      "offsetSec": 0.09,
+      "durationSec": 0.22,
+      "gain": 0.85,
+      "macros": {
+        "pitchShift": 2,
+        "grit": 0.2
+      },
+      "envelope": [
+        [
+          0,
+          1
+        ],
+        [
+          0.145,
+          0.8
+        ],
+        [
+          0.22,
+          0
+        ]
+      ]
+    }
+  ]
+}

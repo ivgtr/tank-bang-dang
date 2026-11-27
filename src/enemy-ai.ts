@@ -1,13 +1,17 @@
-import { moveSentryToPost, stepSpecialManeuver } from './enemy-roles.ts'
-import { config, patrolRoles } from './config.ts'
-import type { PatrolDeployment, PursuitSettings, SentryTracking, StageDefinition } from './config.ts'
-import { drivePathClear, findDrivePath, linksFrom, tankBlockers, vehicleId } from './course.ts'
+import { moveSentryToPost, observeSentryCorner, stepSpecialManeuver, updateSentryAim } from './enemy-roles.ts'
+import { config } from './config.ts'
+import type { PatrolDeployment, PursuitSettings } from './config.ts'
+import { drivePathClear, pathLength, tankBlockers, vehicleId } from './course.ts'
 import type { EnemyId, EnemyState, GameState, Point, Point3 } from './game.ts'
-import { chooseTacticalPlan, createTactics, reportSighting } from './tactical-ai.ts'
+import { chooseTacticalPlan, reportSighting } from './tactical-ai.ts'
 import type { Observation, TacticalOrder, TacticsState } from './tactical-ai.ts'
 import { vehicles } from './vehicles.ts'
-import { bankFlightPreview, clearWarning, cueBeforeShot, directShotAvailable, gunAngles, planBankShot, rememberPlayer, tickReload } from './weapons.ts'
-import type { FinalWarning, RememberedTarget, ShotPath } from './weapons.ts'
+import { bankFlightPreview, directShotAvailable, planBankShot, rememberPlayer, tickReload } from './weapons.ts'
+import type { RememberedTarget } from './weapons.ts'
+import { finishWarning, startWarning, tryStartShot, turnTurret } from './enemy-fire.ts'
+import type { FinalWarning } from './enemy-fire.ts'
+import { moveAlong, patrolRecheckTime, planFromTank, updatePatrol } from './enemy-patrol.ts'
+import type { PatrolState, PursuitState } from './enemy-patrol.ts'
 
 export interface EnemyActions {
   move(game: GameState, enemy: EnemyState, dx: number, dz: number): void
@@ -16,166 +20,6 @@ export interface EnemyActions {
   shoot(game: GameState, enemy: EnemyState, point: Point3, maxReflections?: number): boolean
   warn?(enemy: EnemyState, bank: boolean): void
   warnBeforeShot?: FinalWarning
-}
-
-interface PatrolRoute {
-  to: number
-  points: readonly Point[]
-  index: number
-  retreat?: boolean
-}
-
-interface PursuitState {
-  tactics?: TacticsState
-  mode: 'patrol' | 'chasing' | 'searching' | 'returning'
-  lastSeen: RememberedTarget | null
-  hitCheck: { heading: number; holdLeft: number; advanceLeft: number; detour?: Point[] } | null
-  hitFocus: boolean
-  bankUsed: boolean
-  bankHoldLeft: number
-  searchLeft: number
-  blockedTime: number
-  replanLeft: number
-  path: Point[]
-  searchPoint: Point | null
-  returnStop: number | null
-}
-
-export interface PatrolState {
-  currentStop: number | null
-  previousStop: number | null
-  stopLeft: number
-  waitLeft: number
-  route: PatrolRoute | null
-  randomState: number
-  pursuit: PursuitState | null
-}
-
-const patrolRecheckTime = 0.2
-
-export function createPatrol(stage: StageDefinition, deployment: PatrolDeployment, seed: number): PatrolState {
-  return {
-    currentStop: null, previousStop: null, stopLeft: 0, waitLeft: 0, randomState: seed,
-    route: { to: deployment.startStop, points: [stage.navigation.points[deployment.stops[deployment.startStop]]], index: 0 },
-    pursuit: deployment.pursuit ? {
-      tactics: deployment.pursuit.tactics ? createTactics() : undefined,
-      mode: 'patrol', lastSeen: null, hitCheck: null, hitFocus: false, bankUsed: false, bankHoldLeft: 0, searchLeft: 0, blockedTime: 0, replanLeft: 0, path: [], searchPoint: null, returnStop: null,
-    } : null,
-  }
-}
-
-function patrolRandom(patrol: PatrolState): number {
-  // Mulberry32 keeps all random state in the match so retry can replay the decisions.
-  patrol.randomState = (patrol.randomState + 0x6d2b79f5) >>> 0
-  let value = patrol.randomState
-  value = Math.imul(value ^ (value >>> 15), value | 1)
-  value ^= value + Math.imul(value ^ (value >>> 7), value | 61)
-  return ((value ^ (value >>> 14)) >>> 0) / 0x100000000
-}
-
-function routeClear(game: GameState, enemy: EnemyState, from: Point, points: readonly Point[]): boolean {
-  return drivePathClear(game.stage, from, points, vehicles[vehicleId(game, enemy)].radius,
-    tankBlockers(game, enemy, !enemy.patrol?.pursuit?.tactics))
-}
-
-function openRoutes(game: GameState, enemy: EnemyState, definition: PatrolDeployment, from: number, excluded?: number): PatrolRoute[] {
-  const routes: PatrolRoute[] = []
-  const { stage } = game
-  const fromName = definition.stops[from]
-  for (const link of linksFrom(stage, fromName)) {
-    const to = definition.stops.indexOf(link.to)
-    if (to < 0 || to === excluded) continue
-    if (routeClear(game, enemy, stage.navigation.points[fromName], link.points)) routes.push({ to, points: link.points, index: 0 })
-  }
-  return routes
-}
-
-function chooseRoute(routes: PatrolRoute[], patrol: PatrolState, returnWeight: number): PatrolRoute | null {
-  if (routes.length < 2) return routes[0] ?? null
-  const weights = routes.map(({ to }) => to === patrol.previousStop ? returnWeight : 1)
-  const total = weights.reduce((sum, weight) => sum + weight, 0)
-  let pick = patrolRandom(patrol) * total
-  for (const [index, route] of routes.entries()) {
-    pick -= weights[index]
-    if (pick < 0) return route
-  }
-  return routes.at(-1)!
-}
-
-function updatePatrol(game: GameState, enemy: EnemyState, patrol: PatrolState, definition: PatrolDeployment, dt: number, move: EnemyActions['move']): boolean {
-  if (patrol.stopLeft > 0) {
-    patrol.stopLeft = Math.max(0, patrol.stopLeft - dt)
-    if (patrol.stopLeft > 0) return true
-  }
-
-  patrol.waitLeft = Math.max(0, patrol.waitLeft - dt)
-  if (patrol.waitLeft > 0) return false
-
-  const from = patrol.currentStop
-  if (!patrol.route && from !== null) {
-    patrol.route = chooseRoute(openRoutes(game, enemy, definition, from), patrol, definition.returnWeight)
-  }
-  const route = patrol.route
-  if (!route) {
-    patrol.waitLeft = patrolRecheckTime
-    return false
-  }
-  if (!routeClear(game, enemy, enemy, route.points.slice(route.index))) {
-    if (!route.retreat && from !== null && openRoutes(game, enemy, definition, from, route.to).length > 0) {
-      // Backtrack on traveled segments to reach the junction for a different link.
-      const origin = game.stage.navigation.points[definition.stops[from]]
-      const points = [...route.points.slice(0, route.index).reverse(), origin]
-      if (routeClear(game, enemy, enemy, points)) patrol.route = { to: from, points, index: 0, retreat: true }
-    }
-    patrol.waitLeft = patrolRecheckTime
-    return false
-  }
-
-  const point = route.points[route.index]
-  const dx = point.x - enemy.x
-  const dz = point.z - enemy.z
-  const distance = Math.hypot(dx, dz)
-  if (distance <= 0.005) {
-    route.index++
-    if (route.index < route.points.length) return false
-    patrol.route = null
-    if (route.retreat) return false
-    patrol.previousStop = from
-    patrol.currentStop = route.to
-    patrol.stopLeft = definition.stopTime
-    return true
-  }
-
-  enemy.heading = enemy.turretHeading = Math.atan2(dx, dz)
-  enemy.gunPitch = 0
-  const fraction = Math.min(1, definition.speed * dt / distance)
-  move(game, enemy, dx * fraction, dz * fraction)
-  return false
-}
-
-function moveAlong(game: GameState, enemy: EnemyState, pursuit: Pick<PursuitState, 'path'>, speed: number, dt: number,
-  move: EnemyActions['move'], inspectRoute = true): boolean {
-  let point = pursuit.path[0]
-  if (point && Math.hypot(point.x - enemy.x, point.z - enemy.z) <= 0.035) {
-    pursuit.path.shift()
-    point = pursuit.path[0]
-  }
-  if (!point || (inspectRoute && !routeClear(game, enemy, enemy, [point]))) return false
-  const dx = point.x - enemy.x
-  const dz = point.z - enemy.z
-  const distance = Math.hypot(dx, dz)
-  if (distance === 0) return false
-  enemy.heading = enemy.turretHeading = Math.atan2(dx, dz)
-  enemy.gunPitch = 0
-  const fraction = Math.min(1, speed * dt / distance)
-  const { x, z } = enemy
-  move(game, enemy, dx * fraction, dz * fraction)
-  return Math.hypot(enemy.x - x, enemy.z - z) > 0.00001
-}
-
-function planFromTank(game: GameState, enemy: EnemyState, goal: Point, includePlayer = true): Point[] {
-  return findDrivePath(game.stage, enemy, goal, vehicles[vehicleId(game, enemy)].radius,
-    tankBlockers(game, enemy, includePlayer))
 }
 
 function playerInSight(game: GameState, enemy: EnemyState, pursuit: PursuitState, settings: PursuitSettings,
@@ -394,6 +238,8 @@ function updateTactical(game: GameState, enemy: EnemyState, patrol: PatrolState,
   if (!report || game.elapsed - report.at >= settings.searchTime) {
     state.role = null
     state.plan = state.avoid = null
+    state.flankVisibleTime = 0
+    state.flankUntil = 0
     if (pursuit.mode === 'patrol') {
       if (updatePatrol(game, enemy, patrol, definition, dt, actions.move)) scanFromHull(enemy, dt, 0.85)
     } else {
@@ -407,27 +253,44 @@ function updateTactical(game: GameState, enemy: EnemyState, patrol: PatrolState,
   pursuit.lastSeen = report
   const mode = order.visible ? 'chasing' : 'searching'
   const roleChanged = state.role !== order.role
-  if (roleChanged || pursuit.mode !== mode) {
+  const inRange = order.visible && Math.hypot(order.visible.x - enemy.x, order.visible.z - enemy.z) <= settings.fireRange
+  const { minimumCommitment, arrivalMargin, retargetDistance, visibleGraceTime } = config.enemy.flank
+  state.flankVisibleTime = inRange && state.flankUntil > game.elapsed ? state.flankVisibleTime + dt : 0
+  const previous = state.plan
+  const continuingFlank = !roleChanged && previous && state.flankUntil > game.elapsed &&
+    state.flankVisibleTime < visibleGraceTime &&
+    Math.hypot(enemy.x - previous.goal.x, enemy.z - previous.goal.z) > 0.15 &&
+    Math.hypot(previous.observation.point.x - report.point.x, previous.observation.point.z - report.point.z) <= retargetDistance
+  if (!continuingFlank && (roleChanged || pursuit.mode !== mode)) {
     state.role = order.role
     state.plan = state.avoid = null
-    // Grazing a corner can alternate sight every step. Keep the planning delay across that transition.
+    state.flankUntil = 0
+    // Keep the planning delay when a corner alternates between visible and hidden.
     resetPursuitPath(pursuit, !roleChanged)
   }
   pursuit.mode = mode
   if (order.visible) {
     pursuit.bankUsed = false
-    if (Math.hypot(order.visible.x - enemy.x, order.visible.z - enemy.z) <= settings.fireRange) {
+    if (!continuingFlank && inRange) {
       state.plan = null
+      state.flankUntil = 0
       resetPursuitPath(pursuit, true)
       actions.aim(game, enemy, order.visible)
       return order.visible
     }
   }
   if (state.avoid && state.avoid.until < game.elapsed) state.avoid = null
-  if (pursuit.replanLeft <= 0 && (!state.plan || state.plan.action === 'search' || reportsChanged(state.plan.observation, report))) {
-    state.plan = chooseTacticalPlan(game, enemy, settings, report, order, state.avoid?.goal ?? null, pursuit.bankUsed)
+  if (!continuingFlank && pursuit.replanLeft <= 0 &&
+    (!state.plan || state.plan.action === 'search' || reportsChanged(state.plan.observation, report))) {
+    const next = chooseTacticalPlan(game, enemy, settings, report, order, state.avoid?.goal ?? null, pursuit.bankUsed)
+    state.plan = next
+    state.flankVisibleTime = 0
     pursuit.replanLeft = tacticalRecheck
-    pursuit.path = [...state.plan.path]
+    pursuit.path = [...next.path]
+    // Only an assigned flank with a tested route can outrank an immediate direct shot.
+    state.flankUntil = order.role === 'flanker' && next.opening && next.path.length
+      ? game.elapsed + Math.min(settings.searchTime, Math.max(minimumCommitment, pathLength(enemy, next.path) / settings.speed + arrivalMargin))
+      : 0
   }
 
   const plan = state.plan
@@ -457,6 +320,7 @@ function updateTactical(game: GameState, enemy: EnemyState, patrol: PatrolState,
   if (pursuit.blockedTime >= tacticalRecheck) {
     state.avoid = { goal: plan.goal, until: game.elapsed + 1.2 }
     state.plan = null
+    state.flankUntil = 0
     resetPursuitPath(pursuit)
   }
   return null
@@ -519,17 +383,19 @@ function inspectHitBearing(game: GameState, enemy: EnemyState, pursuit: PursuitS
 export function updateEnemy(game: GameState, enemy: EnemyState, dt: number, actions: EnemyActions, order?: TacticalOrder) {
   const definition = enemy.deployment
   tickReload(enemy, dt)
-  // An announced shot keeps its aim and finishes even after sight is broken.
   if (enemy.warningPoint) {
     const patrol = enemy.patrol
     const pursuit = patrol?.pursuit
     if (patrol && !pursuit) patrol.stopLeft = Math.max(0, patrol.stopLeft - dt)
-    if (definition.kind === 'patrol' && definition.pursuit && pursuit) {
-      const sight = order ? order.visible : playerInSight(game, enemy, pursuit, definition.pursuit, actions)
+    const sight = definition.kind === 'patrol' && definition.pursuit && pursuit
+      ? order ? order.visible : playerInSight(game, enemy, pursuit, definition.pursuit, actions)
+      : enemy.warningPath || enemy.warningImminent ? null : actions.visibleTarget(game, enemy)
+    if (pursuit) {
       if (sight) pursuit.lastSeen = rememberPlayer(game, sight)
       else pursuit.hitFocus = false
     }
-    finishWarning(game, enemy, enemy.warningPoint, dt, actions)
+    if (definition.kind === 'sentry' && !enemy.warningImminent) observeSentryCorner(game, enemy, sight)
+    finishWarning(game, enemy, sight, dt, actions)
     return
   }
   if (enemy.returnPoint) {
@@ -581,6 +447,7 @@ export function updateEnemy(game: GameState, enemy: EnemyState, dt: number, acti
 
   const player = actions.visibleTarget(game, enemy)
   if (definition.kind === 'sentry') {
+    observeSentryCorner(game, enemy, player)
     if (!moveSentryToPost(game, enemy, player, dt, actions)) {
       updateSentryAim(game, enemy, player, definition.tracking, dt, actions)
     }
@@ -588,87 +455,4 @@ export function updateEnemy(game: GameState, enemy: EnemyState, dt: number, acti
   }
   const timeToWarn = !enemy.patrol || enemy.patrol.stopLeft > config.enemy.warningTime
   tryStartShot(game, enemy, player, timeToWarn, actions)
-}
-
-function nextScanHeading(enemy: EnemyState, dt: number): number {
-  const { scanRate, scanRange } = config.enemy.types.sentry
-  enemy.scanPhase = (enemy.scanPhase + scanRate * dt) % (Math.PI * 2)
-  return enemy.deployment.spawn.heading + Math.sin(enemy.scanPhase) * scanRange
-}
-
-function turnTurret(enemy: EnemyState, heading: number, pitch: number, maxTurn: number): number {
-  const delta = heading - enemy.turretHeading
-  const yawDelta = Math.atan2(Math.sin(delta), Math.cos(delta))
-  const pitchDelta = pitch - enemy.gunPitch
-  const distance = Math.hypot(yawDelta, pitchDelta)
-  if (distance === 0) return 0
-  const fraction = Math.min(1, maxTurn / distance)
-  enemy.turretHeading += yawDelta * fraction
-  enemy.gunPitch += pitchDelta * fraction
-  return distance * (1 - fraction)
-}
-
-function updateSentryAim(game: GameState, enemy: EnemyState, player: Point3 | null,
-  tracking: SentryTracking | undefined, dt: number, actions: EnemyActions) {
-  const turnRate = tracking?.turnDegreesPerSecond ?? config.enemy.types.sentry.scanTurnDegreesPerSecond
-  const maxTurn = turnRate * Math.PI / 180 * dt
-  if (!player) {
-    if (game.elapsed >= enemy.scanHoldUntil) turnTurret(enemy, nextScanHeading(enemy, dt), 0, maxTurn)
-    return
-  }
-
-  if (!tracking) {
-    if (!tryStartShot(game, enemy, player, true, actions)) actions.aim(game, enemy, player)
-    return
-  }
-
-  const angles = gunAngles(game, enemy, player)
-  if (!angles) return
-  const remaining = turnTurret(enemy, angles.turretHeading, angles.gunPitch, maxTurn)
-  if (remaining <= tracking.aimToleranceDegrees * Math.PI / 180 && readyToWarn(enemy)) {
-    startWarning(enemy, player, actions)
-  }
-}
-
-function readyToWarn(enemy: EnemyState): boolean {
-  return enemy.reloadLeft <= config.enemy.warningTime + 1e-9
-}
-
-function tryStartShot(game: GameState, enemy: EnemyState, player: Point3 | null, canWarn: boolean, actions: EnemyActions): boolean {
-  if (!player || !canWarn || !readyToWarn(enemy)) return false
-  actions.aim(game, enemy, player)
-  startWarning(enemy, player, actions)
-  return true
-}
-
-function startWarning(enemy: EnemyState, point: Point3, actions: EnemyActions, path: ShotPath | null = null) {
-  enemy.warningLeft = path ? config.enemy.bankWarningTime : config.enemy.warningTime
-  enemy.warningImminent = false
-  enemy.warningPoint = { ...point }
-  enemy.warningPath = path
-  actions.warn?.(enemy, path !== null)
-}
-
-function finishWarning(game: GameState, enemy: EnemyState, point: Point3, dt: number, actions: EnemyActions) {
-  const { deployment } = enemy
-  if (deployment.kind === 'sentry' && deployment.tracking) {
-    const angles = gunAngles(game, enemy, point)
-    if (angles) {
-      const turn = deployment.tracking.turnDegreesPerSecond * Math.PI / 180 * dt
-      turnTurret(enemy, angles.turretHeading, angles.gunPitch, turn)
-    }
-  }
-  enemy.warningLeft = Math.max(0, enemy.warningLeft - dt)
-  cueBeforeShot(enemy, Math.max(enemy.warningLeft, enemy.reloadLeft), actions.warnBeforeShot)
-  if (enemy.warningLeft === 0 && enemy.reloadLeft === 0) {
-    const role = enemy.deployment.kind === 'patrol' ? enemy.deployment.role : undefined
-    const limit = role ? patrolRoles[role].reflections : 0
-    const reflections = enemy.warningPath ? Math.max(1, limit) : limit
-    if (actions.shoot(game, enemy, point, reflections) && role === 'rush') {
-      const { burstSize, burstInterval } = config.enemy.maneuvers.rush
-      enemy.maneuver.burst = { point, left: burstSize - 1 }
-      enemy.reloadLeft = burstInterval
-    }
-    clearWarning(enemy)
-  }
 }

@@ -58,6 +58,7 @@ export function bankWindowMission(enabled: boolean, playerMaxHp: 1 | 2 | 4): Mis
     label: `比較訓練・跳弾${enabled ? 'あり' : 'なし'}・自車HP${playerMaxHp}`,
     playerSpawn: { ...pursuit.playerSpawn, heading: -Math.PI / 2 },
     playerMaxHp,
+    enemyAim: 'fixed', // Keep the direct shot identical in both bank-shot comparison runs.
     enemies: [
       {
         ...westPatrol,

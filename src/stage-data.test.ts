@@ -482,10 +482,12 @@ test('a mine laid by the door-layer can bring down the eastern shutter', () => {
   ok(mine)
   equal(mine.owner, layer.id)
 
-  // Give the shot a clear path after the layer leaves its mine.
-  Object.assign(game.player, { x: 2.05, z: -4.6 })
+  // Wait off the shooting line while the mine arms, then move to a clear angle.
+  Object.assign(game.player, { x: 2, z: -3 })
   advance(game, idle, config.equipment.mine.enemyArmTime + 0.01)
+  moveTank(game, game.player, 0.05, -1.6)
   moveTank(game, layer, 3.15, -0.1)
+  equal(game.outcome, 'playing')
   ok(fire(game, { point: { ...mine, y: 0.22 }, contact: 'mine', mine }))
   const hits: ReturnType<typeof advance> = []
   stepShells(game, 0.45, hits)

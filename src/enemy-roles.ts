@@ -1,14 +1,18 @@
 import { config } from './config.ts'
+import type { SentryTracking } from './config.ts'
+import { cueBeforeShot, readyToWarn, startWarning, tryStartShot, turnTurret } from './enemy-fire.ts'
 import { drivePathClear, findDrivePath, tankBlockers, vehicleId, wallImpact } from './course.ts'
 import { smokeBlocksSight } from './equipment.ts'
 import type { EnemyActions } from './enemy-ai.ts'
 import type { EnemyState, GameState, Point, Point3 } from './game.ts'
-import { cueBeforeShot, directShotAvailable, rememberPlayer } from './weapons.ts'
+import { directShotAvailable, gunAngles, rememberPlayer } from './weapons.ts'
+import type { RememberedTarget } from './weapons.ts'
 import { vehicles } from './vehicles.ts'
 
 export interface EnemyManeuver {
   post: Point[]
   changedPost: boolean
+  corner: { target: RememberedTarget; until: number; visible: boolean; exposures: number } | null
   burst: { point: Point3; left: number } | null
   evade: Point | null
   dodgeLeft: number
@@ -18,7 +22,7 @@ export interface EnemyManeuver {
 }
 
 export function createManeuver(): EnemyManeuver {
-  return { post: [], changedPost: false, burst: null, evade: null, dodgeLeft: 0, layerLeft: 0, mineCooldown: 0, minesPlaced: 0 }
+  return { post: [], changedPost: false, corner: null, burst: null, evade: null, dodgeLeft: 0, layerLeft: 0, mineCooldown: 0, minesPlaced: 0 }
 }
 
 export function moveSentryToPost(game: GameState, enemy: EnemyState, sight: Point3 | null, dt: number, actions: EnemyActions) {
@@ -74,6 +78,10 @@ export function stepSpecialManeuver(game: GameState, enemy: EnemyState, sight: P
   const { deployment, maneuver } = enemy
   if (deployment.kind !== 'patrol' || !deployment.role) return false
   if (maneuver.burst) {
+    if (sight && !enemy.warningImminent && game.mission.enemyAim !== 'fixed') {
+      maneuver.burst.point = sight
+      actions.aim(game, enemy, sight)
+    }
     cueBeforeShot(enemy, enemy.reloadLeft, actions.warnBeforeShot)
     if (enemy.reloadLeft <= 0) {
       if (!actions.shoot(game, enemy, maneuver.burst.point, 0) || --maneuver.burst.left <= 0) maneuver.burst = null
@@ -145,4 +153,64 @@ function stepLayer(game: GameState, enemy: EnemyState, dt: number, actions: Enem
   maneuver.layerLeft = settings.deployTime
   actions.warn?.(enemy, false)
   return true
+}
+
+function nextScanHeading(enemy: EnemyState, dt: number): number {
+  const { scanRate, scanRange } = config.enemy.types.sentry
+  enemy.scanPhase = (enemy.scanPhase + scanRate * dt) % (Math.PI * 2)
+  return enemy.deployment.spawn.heading + Math.sin(enemy.scanPhase) * scanRange
+}
+
+export function observeSentryCorner(game: GameState, enemy: EnemyState, sight: Point3 | null) {
+  if (game.mission.enemyAim === 'fixed') return
+  const { holdTime, repeatDistance } = config.enemy.sentryWatch
+  const previous = enemy.maneuver.corner
+  if (sight) {
+    const sameCorner = previous && game.elapsed < previous.until &&
+      Math.hypot(previous.target.point.x - sight.x, previous.target.point.z - sight.z) <= repeatDistance
+    const exposures = sameCorner ? previous.exposures + Number(!previous.visible) : 1
+    enemy.maneuver.corner = {
+      target: rememberPlayer(game, sight), visible: true, until: game.elapsed + holdTime, exposures,
+    }
+  } else if (previous) {
+    previous.visible = false
+    if (game.elapsed >= previous.until) enemy.maneuver.corner = null
+  }
+}
+
+export function updateSentryAim(game: GameState, enemy: EnemyState, player: Point3 | null,
+  tracking: SentryTracking | undefined, dt: number, actions: EnemyActions) {
+  const turnRate = tracking?.turnDegreesPerSecond ?? config.enemy.types.sentry.scanTurnDegreesPerSecond
+  const maxTurn = turnRate * Math.PI / 180 * dt
+  if (!player) {
+    if (game.elapsed < enemy.scanHoldUntil) return
+    const corner = enemy.maneuver.corner
+    if (!corner) {
+      turnTurret(enemy, nextScanHeading(enemy, dt), 0, maxTurn)
+      return
+    }
+    const angles = gunAngles(game, enemy, corner.target.point)
+    if (!angles) return
+    const remaining = turnTurret(enemy, angles.turretHeading, angles.gunPitch, maxTurn)
+    const tolerance = (tracking?.aimToleranceDegrees ?? 4) * Math.PI / 180
+    // At most one shot at a repeatedly exposed lane, with the normal full warning.
+    if (corner.exposures >= 2 && remaining <= tolerance && readyToWarn(enemy) &&
+      directShotAvailable(game, enemy, corner.target, Infinity)) {
+      corner.exposures = 0
+      startWarning(enemy, corner.target.point, actions)
+    }
+    return
+  }
+
+  if (!tracking) {
+    if (!tryStartShot(game, enemy, player, true, actions)) actions.aim(game, enemy, player)
+    return
+  }
+
+  const angles = gunAngles(game, enemy, player)
+  if (!angles) return
+  const remaining = turnTurret(enemy, angles.turretHeading, angles.gunPitch, maxTurn)
+  if (remaining <= tracking.aimToleranceDegrees * Math.PI / 180 && readyToWarn(enemy)) {
+    startWarning(enemy, player, actions)
+  }
 }

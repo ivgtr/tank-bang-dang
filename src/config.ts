@@ -107,6 +107,7 @@ export interface MissionDefinition {
   enemyMaxHp?: number
   projectileRules?: 'legacy' | 'interception'
   counterfire?: boolean
+  enemyAim?: 'fixed'
   enemies: readonly EnemyDeployment[]
   aiSeed?: number
   selection?: StageSelection
@@ -339,6 +340,9 @@ export const config = {
     warningTime: 0.72,
     bankWarningTime: 1.1,
     warningLeadTime: 0.16,
+    directAim: { sampleTime: 0.14, minSampleTime: 0.075, maxAhead: 2.3, maxSeconds: 0.55 },
+    sentryWatch: { holdTime: 2.2, repeatDistance: 2.1 },
+    flank: { minimumCommitment: 1.25, arrivalMargin: 0.35, retargetDistance: 5, visibleGraceTime: 0.28 },
     hitCheck: {
       turnDegreesPerSecond: 360,
       holdTime: 1.25,

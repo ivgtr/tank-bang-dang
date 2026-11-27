@@ -28,6 +28,8 @@ export interface TacticsState {
   observed: Observation | null
   shared: Observation | null
   role: Role | null
+  flankUntil: number
+  flankVisibleTime: number
   plan: TacticalPlan | null
   avoid: { goal: Point; until: number } | null
 }
@@ -40,7 +42,7 @@ export interface TacticalOrder {
 }
 
 export function createTactics(): TacticsState {
-  return { observed: null, shared: null, role: null, plan: null, avoid: null }
+  return { observed: null, shared: null, role: null, flankUntil: 0, flankVisibleTime: 0, plan: null, avoid: null }
 }
 
 function distance(a: Point, b: Point) {

@@ -12,8 +12,11 @@ import type { EnemyKind, MissionDefinition } from './config.ts'
 import { moveTank } from './course.ts'
 import { createEquipment, stepEquipment } from './equipment.ts'
 import type { EquipmentState } from './equipment.ts'
-import { collectTacticalOrders, createPatrol, turnPatrolTowardHit, updateEnemy } from './enemy-ai.ts'
-import type { EnemyActions, PatrolState } from './enemy-ai.ts'
+import { collectTacticalOrders, turnPatrolTowardHit, updateEnemy } from './enemy-ai.ts'
+import type { EnemyActions } from './enemy-ai.ts'
+import type { DirectTrack } from './enemy-fire.ts'
+import { createPatrol } from './enemy-patrol.ts'
+import type { PatrolState } from './enemy-patrol.ts'
 import { aimGun, bankFlightPreview, clearWarning, fireWeapon, tickReload, visiblePlayer } from './weapons.ts'
 import type { Hit, Shell, ShotPath } from './weapons.ts'
 import { defaultLoadout, vehicles } from './vehicles.ts'
@@ -61,6 +64,7 @@ export interface EnemyState extends TankState {
   warningImminent: boolean
   warningPoint: Point3 | null
   warningPath: ShotPath | null
+  directTrack: DirectTrack | null
 }
 
 export interface GameState {
@@ -115,7 +119,7 @@ export function createGame(selection: LoadoutSelection = defaultLoadout, mission
         maneuver: createManeuver(),
         patrol: deployment.kind === 'patrol' ? createPatrol(mission.stage, deployment, mission.aiSeed ?? seed) : null,
         scanPhase: 0, scanHoldUntil: 0, returnPoint: null,
-        warningLeft: 0, warningImminent: false, warningPoint: null, warningPath: null,
+        warningLeft: 0, warningImminent: false, warningPoint: null, warningPath: null, directTrack: null,
       }
     }),
     shells: [],

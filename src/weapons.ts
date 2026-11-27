@@ -68,19 +68,12 @@ export interface Hit extends Point3 {
 
 const surfaceOffset = 0.0001
 
-export type FinalWarning = (enemy: EnemyState, bank: boolean, followUp: boolean) => void
-
-export function cueBeforeShot(enemy: EnemyState, remaining: number, notify?: FinalWarning) {
-  if (enemy.warningImminent || remaining > config.enemy.warningLeadTime) return
-  enemy.warningImminent = true
-  notify?.(enemy, enemy.warningPath !== null, enemy.maneuver.burst !== null)
-}
-
 export function clearWarning(enemy: EnemyState) {
   enemy.warningPoint = null
   enemy.warningPath = null
   enemy.warningLeft = 0
   enemy.warningImminent = false
+  enemy.directTrack = null
 }
 
 export function tickReload(tank: TankState, dt: number) {
@@ -227,7 +220,7 @@ function predictPath(game: GameState, tank: TankState | EnemyState, point: Point
 
   const owner = shooterId(tank)
   let { start: origin, direction } = launch
-  let range = Math.min(ammo(tank).speed * config.shell.lifetime, maxDistance)
+  let range = Math.min(ammunition(tank).speed * config.shell.lifetime, maxDistance)
   const limit = Math.max(0, Math.floor(maxReflections))
   let available = limit
   const legs: ShotLeg[] = []
@@ -285,7 +278,7 @@ function findBankPath(game: GameState, shooter: TankState | EnemyState, goal: Po
   const from = pivot(game, shooter)
   if (Math.hypot(goal.x - from.x, goal.z - from.z) > range) return null
   const playerShot = targetId !== undefined
-  if (playerShot && ammo(shooter).reflections < 1) return null
+  if (playerShot && ammunition(shooter).reflections < 1) return null
   let best: BankShot | null = null
   let bestDistance = Infinity
 
@@ -320,7 +313,7 @@ function findBankPath(game: GameState, shooter: TankState | EnemyState, goal: Po
     if (bounce) consider([bounce])
   }
   // Prefer one reflection. If none works, unfold pairs of vertical faces rather than exploring arbitrary shot angles.
-  if (!best && !playerShot && ammo(shooter).reflections >= 2) {
+  if (!best && !playerShot && ammunition(shooter).reflections >= 2) {
     const vertical = faces.filter((face) => face.axis !== 'y')
     for (const first of vertical) {
       for (const second of vertical) {
@@ -337,18 +330,18 @@ function findBankPath(game: GameState, shooter: TankState | EnemyState, goal: Po
 
 export function bankFlightPreview(game: GameState, enemy: EnemyState, bank: BankShot): ShotPath {
   // The remembered tank validates the shot. The warning shows the full static flight from the muzzle.
-  return predictPath(game, enemy, bank.point, Math.max(1, ammo(enemy).reflections), null, Infinity, false) ?? bank.path
+  return predictPath(game, enemy, bank.point, Math.max(1, ammunition(enemy).reflections), null, Infinity, false) ?? bank.path
 }
 
 export function fireWeapon(game: GameState, tank: TankState | EnemyState, point: Point3,
-  maxReflections = ammo(tank).reflections): boolean {
+  maxReflections = ammunition(tank).reflections): boolean {
   if (game.outcome !== 'playing' || tank.hp <= 0 || tank.reloadLeft > 0) return false
   const launch = launchLine(game, tank, point, game.player, true, true)
   if (!launch) return false
 
   const owner = shooterId(tank)
   game.shells.push({
-    ...launch.start, ...launch, owner, id: game.nextShellId++, age: 0, speed: ammo(tank).speed, bends: [],
+    ...launch.start, ...launch, owner, id: game.nextShellId++, age: 0, speed: ammunition(tank).speed, bends: [],
     reflectionsLeft: Math.max(0, Math.floor(maxReflections)),
   })
   aimGun(game, tank, point)
@@ -384,7 +377,7 @@ export function visiblePlayer(game: GameState, enemy: EnemyState): Point3 | null
   return path?.legs[0]?.contact === 'player' ? player : null
 }
 
-function ammo(tank: TankState | EnemyState) {
+export function ammunition(tank: TankState | EnemyState) {
   if (!('deployment' in tank)) return { speed: config.shell.speed, reflections: config.shell.maxReflections }
   const role = tank.deployment.kind === 'patrol' ? tank.deployment.role : undefined
   return role ? patrolRoles[role] : { speed: config.enemy.shellSpeed, reflections: 0 }

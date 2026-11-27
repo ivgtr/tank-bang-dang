@@ -1,8 +1,10 @@
 import * as THREE from 'three'
 import { makeMountedEquipment } from './equipment-view.ts'
 import { box, cylinder, matte } from './meshes.ts'
-import { defaultLoadout, mainGun, paints, vehicleLayout, vehicles } from './vehicles.ts'
-import type { PaintId, VehicleId } from './vehicles.ts'
+import { defaultLoadout, mainGun, playerPaints, vehicleLayout, vehicles } from './vehicles.ts'
+import type { PlayerPaintId, VehicleId } from './vehicles.ts'
+import { makePlayerSkin } from './tank-skins.ts'
+import type { SkinTextures } from './tank-skins.ts'
 
 type Layout = ReturnType<typeof vehicleLayout>
 type OutlinePoint = readonly [x: number, z: number]
@@ -26,7 +28,7 @@ function outline(rear: number, front: number, depth: number, corner: number, shi
   ]
 }
 
-function facetedShell(parent: THREE.Group, sections: Section[], material: THREE.Material) {
+function facetedShell(parent: THREE.Group, sections: Section[], material: THREE.MeshStandardMaterial) {
   const positions: number[] = []
   const first = sections[0]
   const last = sections[sections.length - 1]
@@ -63,6 +65,7 @@ function facetedShell(parent: THREE.Group, sections: Section[], material: THREE.
   const mesh = new THREE.Mesh(geometry, material)
   mesh.castShadow = mesh.receiveShadow = true
   parent.add(mesh)
+  return mesh
 }
 
 function buildTracks(hull: THREE.Group, size: Layout, finish: Finish, wheelCount: number, wheelScale: number) {
@@ -94,7 +97,7 @@ function buildLight(hull: THREE.Group, turret: THREE.Group, size: Layout, finish
     turretHalfWidth: w, turretHalfDepth: d } = size
 
   buildTracks(hull, size, finish, 4, 0.44)
-  facetedShell(hull, [
+  const hullShell = facetedShell(hull, [
     { y: bodyY - height * 0.5, outline: outline(width * 0.44, width * 0.31, bodyHalfLength * 0.92, 0.13) },
     { y: bodyY, outline: outline(width * 0.50, width * 0.40, bodyHalfLength, 0.14) },
     { y: turretBase, outline: outline(width * 0.42, width * 0.24, bodyHalfLength * 0.77, 0.14) },
@@ -111,12 +114,13 @@ function buildLight(hull: THREE.Group, turret: THREE.Group, size: Layout, finish
     box(hull, [0.035, 0.028, length * 0.16], [index * width * 0.16, turretBase + 0.038, -length * 0.26], finish.trim)
   }
 
-  facetedShell(turret, [
+  const turretShell = facetedShell(turret, [
     { y: turretBase, outline: outline(w * 0.96, w * 0.88, d, 0.13) },
     { y: turretBase + turretHeight, outline: outline(w * 0.78, w * 0.48, d * 0.73, 0.11, -0.07) },
   ], finish.trim)
   box(turret, [0.25, 0.085, 0.30], [-w * 0.36, turretBase + turretHeight, d * 0.11], finish.steel)
   box(turret, [0.16, 0.05, 0.075], [-w * 0.36, turretBase + turretHeight + 0.054, d * 0.23], finish.rubber)
+  return [hullShell, turretShell] as const
 }
 
 function buildMedium(hull: THREE.Group, turret: THREE.Group, size: Layout, finish: Finish) {
@@ -124,7 +128,7 @@ function buildMedium(hull: THREE.Group, turret: THREE.Group, size: Layout, finis
     turretHalfWidth: w, turretHalfDepth: d } = size
 
   buildTracks(hull, size, finish, 5, 0.39)
-  facetedShell(hull, [
+  const hullShell = facetedShell(hull, [
     { y: bodyY - height * 0.5, outline: outline(width * 0.44, width * 0.44, bodyHalfLength * 0.95, 0.16) },
     { y: bodyY - height * 0.14, outline: outline(width / 2, width / 2, bodyHalfLength, 0.18) },
     { y: turretBase, outline: outline(width * 0.47, width * 0.44, bodyHalfLength * 0.84, 0.21) },
@@ -146,6 +150,7 @@ function buildMedium(hull: THREE.Group, turret: THREE.Group, size: Layout, finis
   cylinder(turret, w * 0.43, w * 0.46, 0.095, 8,
     [w * 0.24, turretBase + turretHeight + 0.035, -d * 0.20], finish.trim)
   box(turret, [w * 0.64, 0.17, 0.28], [0, turretBase + 0.18, -d * 0.66], finish.steel)
+  return [hullShell, turretShell] as const
 }
 
 function buildHeavy(hull: THREE.Group, turret: THREE.Group, size: Layout, finish: Finish) {
@@ -153,7 +158,7 @@ function buildHeavy(hull: THREE.Group, turret: THREE.Group, size: Layout, finish
     turretHalfWidth: w, turretHalfDepth: d } = size
 
   buildTracks(hull, size, finish, 6, 0.34)
-  facetedShell(hull, [
+  const hullShell = facetedShell(hull, [
     { y: bodyY - height * 0.5, outline: outline(width * 0.49, width * 0.45, bodyHalfLength, 0.19) },
     { y: bodyY + height * 0.13, outline: outline(width * 0.50, width * 0.50, bodyHalfLength, 0.16) },
     { y: turretBase, outline: outline(width * 0.46, width * 0.39, bodyHalfLength * 0.81, 0.16) },
@@ -171,7 +176,7 @@ function buildHeavy(hull: THREE.Group, turret: THREE.Group, size: Layout, finish
     box(hull, [0.16, 0.09, 0.06], [side * width * 0.38, bodyY, -bodyHalfLength], finish.lamp)
   }
 
-  facetedShell(turret, [
+  const turretShell = facetedShell(turret, [
     { y: turretBase, outline: outline(w * 0.83, w * 0.91, d * 0.86, 0.19) },
     { y: turretBase + turretHeight * 0.34, outline: outline(w, w * 0.99, d, 0.17) },
     { y: turretBase + turretHeight * 0.72, outline: outline(w, w * 0.97, d * 0.93, 0.21) },
@@ -183,6 +188,7 @@ function buildHeavy(hull: THREE.Group, turret: THREE.Group, size: Layout, finish
     box(turret, [0.29, 0.079, 0.34],
       [side * w * 0.32, turretBase + turretHeight + 0.028, -d * 0.16], finish.trim)
   }
+  return [hullShell, turretShell] as const
 }
 
 const buildChassis = {
@@ -191,7 +197,7 @@ const buildChassis = {
   heavy: buildHeavy,
 } satisfies Record<VehicleId, typeof buildLight>
 
-export function makeTank(id: VehicleId, player = false) {
+export function makeTank(id: VehicleId, player = false, textures?: SkinTextures) {
   const root = new THREE.Group()
   const hull = new THREE.Group()
   const turret = new THREE.Group()
@@ -211,7 +217,8 @@ export function makeTank(id: VehicleId, player = false) {
   finish.trim.emissive.setHex(0xffbe79)
 
   const size = vehicleLayout(id)
-  buildChassis[id](hull, turret, size, finish)
+  const surfaces = buildChassis[id](hull, turret, size, finish)
+  const skin = player && textures ? makePlayerSkin(id, hull, turret, surfaces, textures) : null
 
   const fixedGun = vehicles[id].gun
   const armament = player ? mainGun : fixedGun
@@ -225,15 +232,17 @@ export function makeTank(id: VehicleId, player = false) {
     [0, 0, armament.length - armament.bore * 0.95], finish.rubber).rotation.x = Math.PI / 2
 
   const parts = player ? makeMountedEquipment(hull, size) : null
-  let paint: PaintId = defaultLoadout.paint
+  let paint: PlayerPaintId = defaultLoadout.paint
   function showImpact(flash: number, wreck: number) {
-    finish.body.color.setHex(paints[paint].base).multiplyScalar(1 - wreck * 0.64)
-    finish.trim.color.setHex(paints[paint].trim).multiplyScalar(1 - wreck * 0.72)
+    finish.body.color.setHex(playerPaints[paint].base).multiplyScalar(1 - wreck * 0.64)
+    finish.trim.color.setHex(playerPaints[paint].trim).multiplyScalar(1 - wreck * 0.72)
     finish.body.emissiveIntensity = finish.trim.emissiveIntensity = flash * 0.85
+    skin?.showImpact(flash, wreck)
   }
 
-  function repaint(id: PaintId) {
+  function repaint(id: PlayerPaintId) {
     paint = id
+    skin?.set(playerPaints[id])
     showImpact(0, 0)
   }
 
@@ -243,6 +252,7 @@ export function makeTank(id: VehicleId, player = false) {
       if (item instanceof THREE.Mesh) item.geometry.dispose()
     })
     parts?.disposeMaterials()
+    skin?.disposeMaterials()
     for (const material of Object.values(finish)) material.dispose()
   }
 

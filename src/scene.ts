@@ -10,6 +10,7 @@ import { makeTerrainWalls } from './terrain-models.ts'
 import type { MissionDefinition, StageDefinition } from './config.ts'
 import type { EnemyId, GameState, Hit, Point3, ShotPath, TankId, TankState } from './game.ts'
 import { makeTank } from './vehicle-models.ts'
+import { createSkinTextures } from './tank-skins.ts'
 import { defaultLoadout } from './vehicles.ts'
 import type { Loadout } from './vehicles.ts'
 
@@ -294,8 +295,12 @@ export function createScene(viewport: HTMLElement, preview: HTMLElement, camera:
   let sortieMission: MissionDefinition | undefined
   let sortieTerrain: THREE.Group | undefined
 
+  const skinTextures = createSkinTextures(() => {
+    if (activeHost === preview) renderPreview()
+    if (activeHost === sortieHost) renderSortie()
+  })
   let vehicleId = defaultLoadout.vehicle
-  let tank = makeTank(vehicleId, true)
+  let tank = makeTank(vehicleId, true, skinTextures)
   tank.repaint(defaultLoadout.paint)
   scene.add(tank.root)
   let activeHost = viewport
@@ -371,7 +376,7 @@ export function createScene(viewport: HTMLElement, preview: HTMLElement, camera:
       flashMesh.removeFromParent()
       tank.dispose()
       vehicleId = loadout.vehicle
-      tank = makeTank(vehicleId, true)
+      tank = makeTank(vehicleId, true, skinTextures)
     }
     parent.add(tank.root)
     tank.repaint(loadout.paint)
@@ -397,9 +402,9 @@ export function createScene(viewport: HTMLElement, preview: HTMLElement, camera:
     const title = previewMode === 'title'
     const narrowPreview = width <= 700
     const baseFov = title ? 40 : 36
-    // Keep the whole vehicle in frame even when the preview becomes portrait.
+    // Preserve horizontal room for the selected chassis on tall viewports.
     const fitWidth = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(17)) / aspect))
-    garageCamera.fov = narrowPreview ? Math.max(baseFov, fitWidth) : baseFov
+    garageCamera.fov = !title || narrowPreview ? Math.max(baseFov, fitWidth) : baseFov
     const offsetX = title && !narrowPreview ? -width * 0.19 : 0
     const offsetY = title ? (narrowPreview ? height * 0.13 : 0) : height * (narrowPreview ? 0.15 : 0.13)
     garageCamera.setViewOffset(width, height, offsetX, offsetY, width, height)
@@ -504,7 +509,7 @@ export function createScene(viewport: HTMLElement, preview: HTMLElement, camera:
       studioLight.target.position.set(0, 0, 0)
     }
     workshop.visible = !title
-    placePreviewTank(loadout, garage, title ? mission.playerSpawn : undefined, title ? 0.18 : 0.32)
+    placePreviewTank(loadout, garage, title ? mission.playerSpawn : undefined, title ? 0.18 : previewCamera.turretOffset)
     const equipment = mode === 'hull' ? loadout.hullPart : mode === 'auxiliary' ? loadout.auxiliary : null
     outline.select(equipment ? tank.parts?.mounted[equipment] ?? null : null)
     if (activeHost !== preview || title !== wasTitle) setHost(preview)

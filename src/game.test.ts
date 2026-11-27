@@ -40,7 +40,7 @@ test('garage camera orbits the tank and retargets from the displayed position', 
   view.focus('vehicle', front, true)
   ok(view.camera.position.equals(mid))
   ok(view.update(0.20, false))
-  view.focus('paint', front, true)
+  view.focus('vehicle', { ...front, paint: 'sand' }, true)
   ok(view.update(0.28, false))
   ok(!view.moving)
   ok(view.camera.position.distanceTo({ x: 4.7, y: 3.2, z: -6.6 }) < 0.0001)

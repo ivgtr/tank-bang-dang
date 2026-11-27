@@ -19,8 +19,9 @@ import { createSortieMenu } from './sortie-menu.ts'
 import type { SortieRequest, SortieScreen } from './sortie-menu.ts'
 import { confirmMenu, createMenuCursor, createMenuPad, horizontalStep, keyboardMenuAction, menuItem, moveMenuFocus, verticalStep } from './menu-input.ts'
 import type { MenuAction } from './menu-input.ts'
-import { auxiliaries, defaultLoadout, hullParts, paints, vehicles } from './vehicles.ts'
-import type { Loadout, PaintId, VehicleId } from './vehicles.ts'
+import { auxiliaries, defaultLoadout, hullParts, paintFamilies, playerPaints, vehicles } from './vehicles.ts'
+import type { Loadout, PaintDefinition, PaintFamilyId, PlayerPaintId, VehicleId } from './vehicles.ts'
+import { skinAssetUrl } from './tank-skins.ts'
 import './style.css'
 
 type InputMode = 'paused' | 'requesting' | 'locked' | 'free'
@@ -244,18 +245,57 @@ function start() {
     vehicleChoices.append(label)
   }
 
-  const paintChoices = document.querySelector<HTMLElement>('#paint-choices')!
-  for (const id of Object.keys(paints) as PaintId[]) {
-    const paint = paints[id]
-    const label = choice('paint', id, id === draft.paint, () => {
-      draft.paint = id
-      showPreview(draft, 'garage')
-    })
+  const familyRow = document.querySelector<HTMLElement>('#paint-families')!
+  const variantRows = document.querySelector<HTMLElement>('#paint-variants')!
+  const families = Object.keys(paintFamilies) as PaintFamilyId[]
+  const lastPaint: Record<PaintFamilyId, PlayerPaintId> = {
+    standard: defaultLoadout.paint, woodland: 'woodland', anime: paintFamilies.anime.choices[0],
+  }
+
+  function applyPaint(id: PlayerPaintId) {
+    draft.paint = id
+    showPreview(draft, 'garage')
+  }
+
+  function appendPaintSwatch(label: HTMLLabelElement, paint: PaintDefinition) {
     const swatch = document.createElement('span')
     swatch.className = 'swatch'
+    swatch.setAttribute('aria-hidden', 'true')
     swatch.style.backgroundColor = paint.swatch
-    label.append(swatch, document.createTextNode(paint.name))
-    paintChoices.append(label)
+    const decal = paint.decal
+    const sample = decal?.placement === 'fenders' ? decal.left : decal?.asset ?? paint.pattern
+    if (sample) swatch.style.backgroundImage = 'url("' + skinAssetUrl(sample) + '")'
+    if (decal?.placement === 'fenders') swatch.style.backgroundPosition = 'center 9%'
+    label.append(swatch)
+  }
+
+  for (const id of families) {
+    const { name, choices } = paintFamilies[id]
+    const family = choice('paint-family', id, id === 'standard', () => {
+      for (const row of variantRows.querySelectorAll<HTMLElement>('[data-family]')) row.hidden = row.dataset.family !== id
+      applyPaint(lastPaint[id])
+    })
+    if (choices.length === 1) appendPaintSwatch(family, playerPaints[choices[0]])
+    family.append(name)
+    familyRow.append(family)
+    if (choices.length === 1) continue
+
+    const row = document.createElement('div')
+    row.className = 'choices paint-variant-row'
+    row.dataset.family = id
+    row.setAttribute('role', 'group')
+    row.setAttribute('aria-label', id === 'standard' ? '標準塗装の色' : 'アニメのスタイル')
+    row.hidden = id !== 'standard'
+    for (const paintId of choices) {
+      const option = choice('paint-' + id, paintId, paintId === lastPaint[id], () => {
+        lastPaint[id] = paintId
+        applyPaint(paintId)
+      })
+      appendPaintSwatch(option, playerPaints[paintId])
+      option.append(playerPaints[paintId].name)
+      row.append(option)
+    }
+    variantRows.append(row)
   }
 
   function isPlaying() {
@@ -347,9 +387,10 @@ function start() {
   function navigateGarage(action: MenuAction) {
     const activeStation = stations.find((item) => item.dataset.station === station)
     const group = Array.from(equipmentOptions).find((item) => !item.hidden)
-    const options = Array.from(group?.querySelectorAll<HTMLInputElement>('input[type="radio"]') ?? [])
+    const options = Array.from(group?.querySelectorAll<HTMLElement>('.choices:not([hidden])') ?? [])
+      .map((row) => Array.from(row.querySelectorAll<HTMLInputElement>('input[type="radio"]')))
     const actions = Array.from(loadoutForm.querySelectorAll<HTMLButtonElement>('.garage-actions button'))
-    const rows: HTMLElement[][] = [stations, options, actions]
+    const rows: HTMLElement[][] = [stations, ...options, actions]
     const row = rows.findIndex((items) => items.some((item) => item === document.activeElement))
     if (action === 'confirm') {
       confirmMenu(loadoutForm, activeStation)
@@ -359,7 +400,7 @@ function start() {
     const vertical = verticalStep(action)
     if (vertical) {
       const next = row < 0 ? 0 : Math.max(0, Math.min(rows.length - 1, row + vertical))
-      const destination = next === 0 ? activeStation : next === 1 ? options.find((option) => option.checked) ?? options[0] : actions[0]
+      const destination = next === 0 ? activeStation : rows[next].find((item) => item.matches('input:checked')) ?? rows[next][0]
       if (menuItem(destination) && destination !== document.activeElement) {
         destination.focus({ preventScroll: true })
         sound.ui('focus')
@@ -371,7 +412,10 @@ function start() {
     if (!horizontal) return false
     const target = moveMenuFocus(rows[Math.max(0, row)], horizontal)
     if (target) {
-      if (row <= 1) target.click()
+      if (row < rows.length - 1) {
+        if (target instanceof HTMLInputElement && target.checked) sound.ui('focus')
+        else target.click()
+      }
       else sound.ui('focus')
     }
     return true

@@ -34,6 +34,16 @@ export const vehicles = {
   },
 } as const satisfies Record<string, VehicleDefinition>
 
+export interface PaintDefinition {
+  name: string
+  base: number
+  trim: number
+  swatch: string
+  pattern?: string
+  decal?: { asset: string; placement: 'roof' | 'cheek' }
+    | { placement: 'fenders'; left: string; right: string; aspect: number }
+}
+
 export const paints = {
   forest: { name: '森林', base: 0x4d9889, trim: 0x90c8a9, swatch: '#4d9889' },
   sand: { name: '砂漠', base: 0xb28b54, trim: 0xe0bc79, swatch: '#b28b54' },
@@ -43,6 +53,37 @@ export const paints = {
 
 export type VehicleId = keyof typeof vehicles
 export type PaintId = keyof typeof paints
+
+export const playerPaints = {
+  ...paints,
+  woodland: { name: '林地迷彩', base: 0x4b5440, trim: 0x7e7961, swatch: '#596047', pattern: 'woodland.png' },
+  pitCrew: {
+    name: '整備班・アカネ', base: 0x903f52, trim: 0xd99c84, swatch: '#9f414e',
+    pattern: 'pit-crew.png', decal: { asset: 'akane.png', placement: 'roof' },
+  },
+  maid: {
+    name: 'アキバメイド', base: 0x334765, trim: 0xb2d9d8, swatch: '#344360',
+    pattern: 'maid-livery.png',
+    decal: {
+      placement: 'fenders',
+      left: 'maid-quilt-linen.png', right: 'maid-rest-linen.png', aspect: 244 / 768,
+    },
+  },
+  jirai: {
+    name: '地雷系・ロゼ', base: 0x3a2939, trim: 0xb54c78, swatch: '#bc5276',
+    pattern: 'jirai-livery.png', decal: { asset: 'jirai.png', placement: 'cheek' },
+  },
+} satisfies Record<string, PaintDefinition>
+
+export type PlayerPaintId = keyof typeof playerPaints
+
+export const paintFamilies = {
+  standard: { name: '標準', choices: ['forest', 'sand', 'slate', 'brick'] },
+  woodland: { name: playerPaints.woodland.name, choices: ['woodland'] },
+  anime: { name: 'ANIME', choices: ['maid', 'jirai', 'pitCrew'] },
+} as const satisfies Record<string, { name: string; choices: readonly [PlayerPaintId, ...PlayerPaintId[]] }>
+
+export type PaintFamilyId = keyof typeof paintFamilies
 
 function deriveLayout({ hull, turret }: VehicleDefinition) {
   const bodyY = hull.trackHeight * 0.88 + hull.height * 0.31
@@ -83,7 +124,7 @@ export type AuxiliaryId = keyof typeof auxiliaries
 
 export interface Loadout {
   vehicle: VehicleId
-  paint: PaintId
+  paint: PlayerPaintId
   hullPart: HullPartId
   auxiliary: AuxiliaryId
 }

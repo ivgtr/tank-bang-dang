@@ -179,6 +179,10 @@ button:disabled { opacity: 0.48; cursor: not-allowed; }
   border: 0;
 }
 .choices { gap: 0 17px; }
+.paint-families { column-gap: clamp(17px, 3vw, 43px); }
+.paint-families label { letter-spacing: 0.055em; }
+.paint-variants { min-height: 44px; }
+.paint-variant-row { padding-inline-start: clamp(12px, 2.3vw, 30px); }
 .loadout label {
   position: relative;
   display: inline-flex;
@@ -220,7 +224,13 @@ button:disabled { opacity: 0.48; cursor: not-allowed; }
   stroke-linecap: square;
   stroke-linejoin: bevel;
 }
-.swatch { width: 15px; height: 13px; border: 1px solid #f8eccfb0; }
+.swatch {
+  width: 20px;
+  height: 15px;
+  flex: none;
+  border: 1px solid #f8eccfb0;
+  background: center / cover no-repeat;
+}
 .equipment-effect { color: var(--muted); font-size: 0.85rem; line-height: 1.6; align-self: center; }
 .garage-actions { grid-column: 2; gap: 9px; font-size: clamp(0.92rem, 1.5vw, 1.16rem); }
 .hp-status {
@@ -371,6 +381,9 @@ kbd { padding-inline: 1px; color: var(--signal); font: 750 0.79rem / 1.2 var(--m
   .garage[data-screen="garage"]::after {
     background: linear-gradient(0deg, #131c18f8, #131c18ed 24%, transparent 64%);
   }
+}
+@media (max-width: 460px) {
+  .paint-variants { min-height: 88px; }
 }
 @media (max-width: 415px) {
   .garage-controls { grid-template-columns: 1fr; }
